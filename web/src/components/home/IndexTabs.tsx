@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState, type CSSProperties } from "react";
 import { PROJECT_STATUS } from "@/lib/labels";
-import { bnd, end, pad2 } from "@/lib/bn";
+import { bnd, enDate, pad2 } from "@/lib/bn";
 
 const SC: Record<string, string> = { D: "var(--teal)", P: "var(--amber)", O: "var(--violet)", L: "var(--blue)", A: "var(--coral)" };
 type Cat = { bn: string; en: string; items: [string, string, "D" | "P" | "O" | "L" | "A", string][] };
@@ -37,7 +37,7 @@ export default function IndexTabs({ cats, lang, note }: { cats: Cat[]; lang: "bn
             <small>{en ? pad2(k + 1) : bnd(pad2(k + 1))}</small>
             <span>
               {en ? x[1] : x[0]}
-              {x[3] && <em>{en ? end(x[3]) : x[3]}</em>}
+              {x[3] && <em>{en ? enDate(x[3]) : x[3]}</em>}
             </span>
             <span className="tag">{PROJECT_STATUS.label(x[2], lang)}</span>
           </div>

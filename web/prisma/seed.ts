@@ -11,6 +11,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { PORTRAITS } from "./portraits";
 import { applyHistory } from "./history-apply";
+import { applyDevDates } from "./dev-dates";
 
 const db = new PrismaClient();
 const dir = path.join(__dirname, "seed-data");
@@ -189,6 +190,8 @@ async function seedContent() {
     });
     await db.mediaAsset.createMany({ data: (IMG["p" + i] ?? []).map((o, k) => imgRow(o, "MILESTONE", m.id, k)) });
   }
+
+  await applyDevDates(db, true); // exact dates in the index, key years and road (prisma/dev-dates.ts)
 
   console.log("→ 60 projects");
   for (const [i, p] of P.entries()) {

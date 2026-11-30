@@ -1,5 +1,6 @@
 /**
  * Give history events their exact dates and tie each chapter photo to its event (prisma/history-media.ts),
+ * and date the development index, key years and road (prisma/dev-dates.ts),
  * on an existing database WITHOUT re-seeding.
  *
  *   npm run history:link              # dry run: lists every change
@@ -10,6 +11,7 @@
 import "dotenv/config";
 import { PrismaClient } from "@prisma/client";
 import { applyHistory } from "../prisma/history-apply";
+import { applyDevDates } from "../prisma/dev-dates";
 import { HISTORY_PHOTOS, commonsUrl } from "../prisma/history-media";
 
 const db = new PrismaClient();
@@ -27,6 +29,7 @@ async function main() {
     console.log("link check done");
   }
   for (const line of await applyHistory(db, apply)) console.log(line);
+  for (const line of await applyDevDates(db, apply)) console.log(line);
   if (apply) console.log("✓ written. Refresh the homepage cache from the admin dashboard to see it now.");
 }
 
