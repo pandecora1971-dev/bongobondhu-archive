@@ -206,8 +206,8 @@ export default async function HomePage() {
                     <p>{p(c.descBn, c.descEn)}</p>
                     <div className="ev-win">
                       <ol className="ev-list">
-                        {c.events.map((v) => (
-                          <li key={v.id}>
+                        {c.events.map((v, k) => (
+                          <li key={v.id} data-img={c.evImg?.[k]}>
                             <b>{p(v.dateBn, v.dateEn)}</b>
                             <span>{p(v.textBn, v.textEn)}</span>
                           </li>

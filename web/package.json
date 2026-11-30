@@ -19,6 +19,7 @@
     "db:app-role": "tsx scripts/create-app-role.ts",
     "images:import": "tsx scripts/import-images.ts",
     "portraits:link": "tsx scripts/link-portraits.ts",
+    "history:link": "tsx scripts/link-history.ts",
     "postinstall": "prisma generate",
     "cleanup": "tsx scripts/cleanup.ts",
     "lighthouse": "npx lighthouse http://localhost:3000 --form-factor=mobile --view",

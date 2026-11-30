@@ -92,6 +92,30 @@ function group(assets: MediaAsset[], type: OwnerType) {
   return m;
 }
 
+/**
+ * A chapter's photo wheel, in event order. A photo is tied to an event by slot "ev:<eventId>"
+ * (set in the admin chapter page). evImg[i] = the wheel position to show while event i is active:
+ * its own first photo, else the last photo of an earlier event, else the first photo.
+ * Photos tied to no event go to the end. evImg is null when no photo is tied to any event
+ * (the wheel then turns evenly with the scroll, as before).
+ */
+export function chapterWheel<C extends { events: { id: string }[] }>(c: C, assets: MediaAsset[]) {
+  const evPos = (a: MediaAsset) => (a.slot?.startsWith("ev:") ? c.events.findIndex((e) => e.id === a.slot!.slice(3)) : -1);
+  const tagged = assets.map((a, k) => ({ a, k, e: evPos(a) }));
+  tagged.sort((x, y) => (x.e < 0 ? 1e6 : x.e) - (y.e < 0 ? 1e6 : y.e) || x.k - y.k);
+  const linked = tagged.some((t) => t.e >= 0);
+  let last = 0;
+  const evImg = c.events.map((_, i) => {
+    const own = tagged.findIndex((t) => t.e === i);
+    if (own >= 0) {
+      last = tagged.findLastIndex((t) => t.e === i);
+      return own;
+    }
+    return last;
+  });
+  return { ...c, images: tagged.map((t) => toImg(t.a)), evImg: linked ? evImg : null };
+}
+
 // ───────────────────────────── homepage loader ─────────────────────────────
 
 async function loadHome() {
@@ -115,7 +139,6 @@ async function loadHome() {
   };
 
   const site = (slot: string) => assets.filter((a) => a.ownerType === "SITE" && a.slot === slot).map(toImg);
-  const byChapter = group(assets, "CHAPTER");
   const byMilestone = group(assets, "MILESTONE");
   const byFilm = group(assets, "FILM");
   const byProject = group(assets, "PROJECT");
@@ -138,7 +161,7 @@ async function loadHome() {
     domainImages: site("dom"),
     pmPortrait: site("pm")[0] ?? null,
     v75Photos: Object.fromEntries(assets.filter((a) => a.ownerType === "SITE" && a.slot?.startsWith("v75-")).map((a) => [a.slot!, toImg(a)])),
-    chapters: chapters.map((c) => ({ ...c, images: byChapter.get(c.id) ?? [] })),
+    chapters: chapters.map((c) => chapterWheel(c, assets.filter((a) => a.ownerType === "CHAPTER" && a.ownerId === c.id))),
     milestones: milestones.map((m) => ({ ...m, images: byMilestone.get(m.id) ?? [] })),
     films: films.map((f) => {
       const own = byFilm.get(f.id) ?? [];

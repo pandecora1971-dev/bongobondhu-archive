@@ -45,6 +45,7 @@ With `STORAGE_DRIVER="local"` uploads go to `./.data/storage`, so nothing else n
 |---|---|
 | `npm run dev` / `build` / `start` | Next.js |
 | `npm run db:seed` | Seed content from `prisma/seed-data/*.json` (converted 1:1 from `data.js`, `img.js`, `p60.js`, `catalog.json`). It skips content if already seeded; `SEED_FORCE=1` replaces all content (never submissions). |
+| `npm run history:link` | Exact dates for history events and which photo belongs to which event (`prisma/history-media.ts`), on an existing database. Dry run by default; `-- --apply` writes. Never overwrites a date an admin changed. Admins can re-tie photos to events in `/<ADMIN_PATH>/history/<chapter>` → **কোন ছবি কোন ঘটনার**. |
 | `npm run images:import` | Download every seed image into storage. Dead links are marked FAILED and show a placeholder. Afterwards, press **ক্যাশ রিফ্রেশ করুন** in `/admin/content`. |
 | `npm run admin:create -- --email you@x.org --name "Name" --role SUPER_ADMIN` | Create or reset an account (`SUPER_ADMIN` / `MODERATOR`). The password is prompted or read from `ADMIN_PASSWORD`. |
 | `npm run cleanup` | Daily housekeeping: abandoned uploads and expired rate-limit rows |

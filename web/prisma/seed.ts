@@ -10,6 +10,7 @@ import bcrypt from "bcryptjs";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { PORTRAITS } from "./portraits";
+import { applyHistory } from "./history-apply";
 
 const db = new PrismaClient();
 const dir = path.join(__dirname, "seed-data");
@@ -172,6 +173,9 @@ async function seedContent() {
     });
     await db.mediaAsset.createMany({ data: (IMG["c" + i] ?? []).map((o, k) => imgRow(o, "CHAPTER", ch.id, k)) });
   }
+
+  // exact event dates + photo → event links (prisma/history-media.ts)
+  await applyHistory(db, true);
 
   console.log("→ milestones (road + atlas)");
   for (const [i, p] of D.projects.entries()) {

@@ -79,9 +79,15 @@ export default function HomeEngine({ lang }: { lang: "bn" | "en" }) {
 
     // ───────── chapters ─────────
     const STEP = () => (innerWidth < 860 ? 30 : 42);
-    const chaps = $$(".chap").map((el) => ({
-      el, a: -1, lis: $$("li", el), list: $(".ev-list", el)!, wheel: $(".wheel", el)!, figs: $$("figure", el), bar: $(".chap-no b", el)!, ghost: $(".ghost", el)!,
-    }));
+    const chaps = $$(".chap").map((el) => {
+      const lis = $$("li", el);
+      // wheel position of each event's own photo (set from the admin); null → turn evenly with the scroll
+      const ev = lis.map((l) => Number(l.dataset.img));
+      return {
+        el, a: -1, lis, ev: lis.length && ev.every((x) => Number.isInteger(x)) ? ev : null,
+        list: $(".ev-list", el)!, wheel: $(".wheel", el)!, figs: $$("figure", el), bar: $(".chap-no b", el)!, ghost: $(".ghost", el)!,
+      };
+    });
 
     // ───────── road ─────────
     const road = $("#road")!;
@@ -287,7 +293,14 @@ export default function HomeEngine({ lang }: { lang: "bn" | "en" }) {
           c.lis.forEach((l, k) => l.classList.toggle("on", k === a));
           c.list.style.transform = `translateY(${6 - (r.x.lt[a] ?? 0)}px)`;
         }
-        const m = c.figs.length, f = p * (m - 1);
+        const m = c.figs.length;
+        let f = p * (m - 1);
+        if (c.ev) {
+          // follow the events: hold on the active event's photo, turn to the next one around the switch-over
+          const q = p * (n - 1), i0 = Math.min(n - 1, Math.floor(q)), i1 = Math.min(n - 1, i0 + 1);
+          const s = clamp((q - i0 - 0.3) / 0.4);
+          f = c.ev[i0] + (c.ev[i1] - c.ev[i0]) * s;
+        }
         c.wheel.style.transform = `rotate(${-f * STEP()}deg)`;
         const ai = Math.round(f);
         c.figs.forEach((g, k) => g.classList.toggle("on", k === ai));

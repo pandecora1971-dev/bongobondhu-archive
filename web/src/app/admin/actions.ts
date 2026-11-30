@@ -241,6 +241,20 @@ export async function saveEvent(fd: FormData) {
   redirect(`${ADMIN}/history/${p.chapterId}?saved=1`);
 }
 
+/** Tie a chapter photo to one of the chapter's events (slot "ev:<eventId>"), so the photo wheel shows it with that event. */
+export async function linkChapterImage(fd: FormData) {
+  const me = await requireAdmin("CONTENT");
+  const p = z.object({ chapterId: id, mediaId: id, eventId: z.union([id, z.literal("")]) }).parse(fdo(fd));
+  if (p.eventId) await db.timelineEvent.findFirstOrThrow({ where: { id: p.eventId, chapterId: p.chapterId }, select: { id: true } });
+  const r = await db.mediaAsset.updateMany({
+    where: { id: p.mediaId, ownerType: "CHAPTER", ownerId: p.chapterId },
+    data: { slot: p.eventId ? `ev:${p.eventId}` : null },
+  });
+  if (r.count) await audit(me, "media:link-event", "media", p.mediaId, { chapter: p.chapterId, event: p.eventId || null });
+  invalidateHome();
+  redirect(`${ADMIN}/history/${p.chapterId}?saved=1`);
+}
+
 export async function deleteEvent(fd: FormData) {
   const me = await requireAdmin("CONTENT");
   const p = z.object({ chapterId: id, eventId: id }).parse(fdo(fd));
