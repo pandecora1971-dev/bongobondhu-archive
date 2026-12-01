@@ -12,6 +12,8 @@ import "dotenv/config";
 import { PrismaClient } from "@prisma/client";
 import { applyHistory } from "../prisma/history-apply";
 import { applyDevDates } from "../prisma/dev-dates";
+import { applyCopy } from "../prisma/copy-bn";
+import { applyTimeline } from "../prisma/timeline-add";
 import { HISTORY_PHOTOS, commonsUrl } from "../prisma/history-media";
 
 const db = new PrismaClient();
@@ -30,6 +32,8 @@ async function main() {
   }
   for (const line of await applyHistory(db, apply)) console.log(line);
   for (const line of await applyDevDates(db, apply)) console.log(line);
+  for (const line of await applyCopy(db, apply)) console.log(line);
+  for (const line of await applyTimeline(db, apply)) console.log(line);
   if (apply) console.log("✓ written. Refresh the homepage cache from the admin dashboard to see it now.");
 }
 

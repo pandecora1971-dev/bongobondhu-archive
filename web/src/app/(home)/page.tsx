@@ -17,6 +17,7 @@ import Atlas from "@/components/home/Atlas";
 import HomeEngine from "@/components/home/HomeEngine";
 import { memorialHoles } from "@/components/home/holes";
 import { FOCUS } from "../../../prisma/portraits";
+import { LIBERATION, decDateBn, decDateEn } from "@/lib/history-extra";
 import "@/styles/home.css";
 
 export const dynamic = "force-dynamic";
@@ -41,6 +42,12 @@ export default async function HomePage() {
   const roadItems = H.milestones.filter((m) => m.roadOrder != null).sort((a, b) => a.roadOrder! - b.roadOrder!);
   const places = [
     ...H.stops.map((s) => ({ k: "h" as const, ll: [s.lng, s.lat] as [number, number], y: [s.yBn, s.yEn] as [string, string], b: s.titleBn, e: s.titleEn, db: s.descBn, de: s.descEn })),
+    // district towns freed in December 1971 (verified dates, src/lib/history-extra.ts)
+    ...LIBERATION.map((x) => ({
+      k: "h" as const, ll: [x.lng, x.lat] as [number, number], y: [decDateBn(x.d), decDateEn(x.d)] as [string, string],
+      b: `${x.bn} হানাদারমুক্ত`, e: `${x.en} freed`,
+      db: `${decDateBn(x.d)} ${x.bn} পাকিস্তানি হানাদারমুক্ত হয়।`, de: `${x.en} was freed from Pakistani forces on ${decDateEn(x.d)}.`,
+    })),
     ...H.milestones
       .filter((m) => m.lng != null && m.lat != null)
       .map((m) => ({ k: "d" as const, ll: [m.lng!, m.lat!] as [number, number], y: [m.whenBn, m.whenEn] as [string, string], b: m.titleBn, e: m.titleEn, db: m.descBn, de: m.descEn })),
@@ -187,6 +194,9 @@ export default async function HomePage() {
               <div className="no">{t("histNo")}</div>
               <h2>{t("histH")}</h2>
               <p>{t("histP")}</p>
+              <p style={{ marginTop: 10, fontWeight: 600 }}>
+                <a href="/today">{t("lToday")}</a> · <a href="/days">{t("lDays")}</a> · <a href="/december-1971">{t("lDec")}</a>
+              </p>
             </div>
           </div>
           <div id="chaps">
@@ -659,6 +669,9 @@ export default async function HomePage() {
               <h5>{t("fArchive")}</h5>
               <ul>
                 <li><a href="#history">{t("fBBh")}</a></li>
+                <li><a href="/today">{t("lToday")}</a></li>
+                <li><a href="/days">{t("lDays")}</a></li>
+                <li><a href="/december-1971">{t("lDec")}</a></li>
                 <li><a href="#dev">{t("fDev")}</a></li>
                 <li><a href="#pm">{t("fPM")}</a></li>
                 <li><a href="#atlas">{t("fAtlas")}</a></li>

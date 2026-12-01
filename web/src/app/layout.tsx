@@ -8,7 +8,7 @@ const site = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 export const metadata: Metadata = {
   metadataBase: new URL(site),
   title: { default: "বঙ্গবন্ধু ও বাংলাদেশ", template: "%s · বঙ্গবন্ধু ও বাংলাদেশ" },
-  description: "বাংলাদেশের ইতিহাস, উন্নয়ন ও জনস্বার্থের দলিল — মূল নথি, নাগরিকের অবদান আর যাচাই করা উৎসসহ এক জায়গায়।",
+  description: "জাতির পিতা বঙ্গবন্ধু শেখ মুজিবুর রহমানের সংগ্রাম ও আদর্শ এবং শেখ হাসিনার নেতৃত্বে বাংলাদেশের উন্নয়নযাত্রার নির্বাচিত ডিজিটাল আর্কাইভ — মূল নথি ও যাচাইকৃত তথ্যসূত্রসহ।",
   openGraph: { type: "website", siteName: "বঙ্গবন্ধু ও বাংলাদেশ", locale: "bn_BD", images: ["/og-default.png"] },
   twitter: { card: "summary_large_image" },
   icons: { icon: "/icon.svg" },

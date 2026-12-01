@@ -69,7 +69,6 @@ export const HISTORY_PHOTOS: { c: number; event: string; file: string; alt: stri
   { c: 1, event: "দলীয় সাংগঠনিক কাজে", file: "Sheikh_Mujibur_Rahman_with_Chairman_Mao_Zedong,_the_then_leader_of_New_China,_in_1957.jpg", alt: "মাও সে-তুংয়ের সঙ্গে শেখ মুজিব, ১৯৫৭" },
   // ১৯৫৯–১৯৬৫
   { c: 2, event: "আইয়ুব খানের সামরিক", file: "Suhrawardy_photographing_country_envisioning_Shaheed_Huseyn_Shaheed_Suhrawardy_and_Sheikh_Mujib_(PID-h0014).jpg", alt: "সোহরাওয়ার্দী ও শেখ মুজিব" },
-  { c: 2, event: "আওয়ামী লীগ পুনর্গঠনে", file: "রেসকোর্স_ময়দানে_হোসেন_শহীদ_সোহ্‌রাওয়ার্দীর_জানাজা_(১৯৬৩).jpg", alt: "রেসকোর্স ময়দানে সোহরাওয়ার্দীর জানাজা, ৮ ডিসেম্বর ১৯৬৩" },
   // ১৯৬৬–১৯৬৯
   { c: 3, event: "ঐতিহাসিক ছয় দফা", file: "Sheikh_Mujibur_Rahman_Announcing_6_Points_At_Lahore.jpg", alt: "লাহোরে ছয় দফা উত্থাপন, ৫ ফেব্রুয়ারি ১৯৬৬" },
   { c: 3, event: "আওয়ামী লীগের সভাপতি", file: "Sheikh_Mujibur_Rahman_explaining_Six_Point_at_Eden_Hotel_Ground_on_20_March_1966.jpg", alt: "ইডেন হোটেল প্রাঙ্গণে ছয় দফা ব্যাখ্যা, ২০ মার্চ ১৯৬৬" },
@@ -90,7 +89,6 @@ export const HISTORY_PHOTOS: { c: number; event: string; file: string; alt: stri
   { c: 4, event: "স্বাধীনতার ঘোষণা", file: "Sheikh_Mujib_under_Pakistani_military_custody_in_1971.jpg", alt: "করাচি বিমানবন্দরে পাকিস্তানি সেনা হেফাজতে শেখ মুজিব, ৪ এপ্রিল ১৯৭১" },
   { c: 4, event: "পাকিস্তানে বন্দি", file: "Provisional_Government_of_BD.jpg", alt: "মুজিবনগর স্মৃতিসৌধের ভাস্কর্য: ১৭ এপ্রিল ১৯৭১-এর গার্ড অব অনার", license: "CC BY-SA 4.0" },
   { c: 4, event: "পাকিস্তানে বন্দি", file: "Provisional_Government_of_BD_(2).jpg", alt: "মুজিবনগর স্মৃতিসৌধের ভাস্কর্য", license: "CC BY-SA 4.0" },
-  { c: 4, event: "পাকিস্তানে বন্দি", file: "Bangladesh_Liberation_War_independence_celebration_Dohar_Dhaka_1971-12-16_(PID-h0039).jpg", alt: "বিজয় উদযাপন, দোহার, ১৬ ডিসেম্বর ১৯৭১" },
   // ১৯৭২–১৯৭৫
   { c: 5, event: "পাকিস্তানের কারাগার থেকে", file: "Sheikh_Mujibur_Rahman_returns_to_Bangladesh_1972-01-10_(PID-h0047).jpg", alt: "স্বদেশ প্রত্যাবর্তন, ১০ জানুয়ারি ১৯৭২" },
   { c: 5, event: "যুদ্ধবিধ্বস্ত দেশ", file: "Bindu_Basini_Government_Boys_High_School_Tangail_arms_surrender_ceremony_with_Mujibur_Rahman_and_others_1972-02-17_(PID-h007).jpg", alt: "টাঙ্গাইলে মুক্তিযোদ্ধাদের অস্ত্র সমর্পণ, ১৭ ফেব্রুয়ারি ১৯৭২" },
@@ -101,10 +99,10 @@ export const HISTORY_PHOTOS: { c: number; event: string; file: string; alt: stri
   { c: 5, event: "জাতিসংঘ সাধারণ পরিষদে", file: "Sheikh_Mujibur_Rahman_speech_United_Nations_1974_(PID-h0033).jpg", alt: "জাতিসংঘ সাধারণ পরিষদে বাংলায় ভাষণ, ১৯৭৪" },
 ];
 
+// (the 1963 janaza, 16 December and 19 March 1972 photos are tied to their events in prisma/timeline-add.ts)
 /** photos that match no event on the timeline — hidden (not deleted; an admin can show them again) */
 export const HISTORY_HIDE: string[] = [
   "Central_Shaheed_Minar_-_Dhaka_Medical_College_Campus_-_Dhaka_2015-05-31_2585.JPG", // a 2015 photo of the Minar
-  "Sheikh_Mujibur_Rahman_greets_Indira_Gandhi_Dhaka_Airport_1972-03-19_(PID-h0051).jpg", // friendship treaty: not an event here
   "Mujibur_Rahman_at_Awami_League_council_session,_1974-01-20_(PID-h0055).jpg", // party council: not an event here
 ];
 

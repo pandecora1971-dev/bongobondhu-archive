@@ -1,5 +1,7 @@
 import type { PrismaClient } from "@prisma/client";
 import { HISTORY_DATES, HISTORY_HIDE, HISTORY_PHOTOS, commonsPage, commonsUrl, isFile } from "./history-media";
+import { EVENT_TEXT } from "./copy-bn";
+import { bnLongDate } from "../src/lib/bn";
 
 /**
  * Apply prisma/history-media.ts to a database: exact event dates, photo → event links, hidden photos.
@@ -9,14 +11,17 @@ import { HISTORY_DATES, HISTORY_HIDE, HISTORY_PHOTOS, commonsPage, commonsUrl, i
 export async function applyHistory(db: PrismaClient, apply: boolean) {
   const out: string[] = [];
   const chapters = await db.historyChapter.findMany({ orderBy: { order: "asc" }, include: { events: true } });
-  const ev = (c: number, text: string) => chapters[c]?.events.find((e) => e.textBn.startsWith(text));
+  // events are keyed by the start of their original text; after the editorial pass (copy-bn.ts) they carry the new text
+  const renamed = (text: string) => EVENT_TEXT.filter(([old]) => old.startsWith(text)).map(([, bn]) => bn);
+  const ev = (c: number, text: string) =>
+    chapters[c]?.events.find((e) => e.textBn.startsWith(text) || renamed(text).includes(e.textBn));
 
   // 1. dates
   for (const d of HISTORY_DATES) {
     const e = ev(d.c, d.text);
     if (!e) { out.push(`date  ? not found   ch${d.c} "${d.text}…"`); continue; }
-    if (e.dateBn === d.bn) { out.push(`date  = already     ${d.bn}`); continue; }
-    if (e.dateBn !== d.from) { out.push(`date  - kept (admin edited) "${e.dateBn}"  for "${d.text}…"`); continue; }
+    if (e.dateBn === d.bn || e.dateBn === bnLongDate(d.bn)) { out.push(`date  = already     ${d.bn}`); continue; }
+    if (e.dateBn !== d.from && e.dateBn !== bnLongDate(d.from)) { out.push(`date  - kept (admin edited) "${e.dateBn}"  for "${d.text}…"`); continue; }
     out.push(`date  ✎ ${d.from} → ${d.bn}`);
     if (apply) await db.timelineEvent.update({ where: { id: e.id }, data: { dateBn: d.bn, dateEn: d.en, ...(d.order != null ? { order: d.order } : {}) } });
   }

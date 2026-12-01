@@ -9,5 +9,5 @@ Key rules in short:
 - Never store IPs or log personal data; images must go through processImage() (strips GPS).
 - Roles: SUPER_ADMIN (no limits) and MODERATOR (only granted permissions). Every admin page/action/route: requireAdmin(permission | "SUPER"); every mutation: audit(me, …). The log book is append-only (DB trigger).
 - After changes run: npm run typecheck, npm run test:validation, and npm run test:security against a TEST database.
-- Keep Bangla copy verbatim; do not redesign the homepage (styles/home.css is the prototype CSS).
+- Bangla copy follows ../EDITORIAL_POLICY.md (curated achievement archive; dignified, accurate Bangla; never invent facts or alter quotations). Do not redesign the homepage (styles/home.css is the prototype CSS).
 - Git: never add an AI "Co-Authored-By" line; commit only when the owner asks.

@@ -228,7 +228,7 @@ npm run dev                 # http://localhost:3000   admin: http://localhost:30
 | `scripts/security-test.mjs` | End-to-end attack/flow test (anonymous, moderator, super admin) |
 | `scripts/validation-test.ts` | Form-validation edge cases (must never crash) |
 | `lib/ratelimit.ts`, `captcha.ts`, `crypto.ts`, `request.ts`, `geo.ts`, `bn.ts`, `i18n.ts` | Helpers |
-| `i18n/home.ts`, `i18n/forms.ts` | Text dictionaries (Bangla verbatim from the prototypes, plus English) |
+| `i18n/home.ts`, `i18n/forms.ts` | Text dictionaries (Bangla and English; editorial standard in `EDITORIAL_POLICY.md`) |
 | `middleware.ts` | Per-request CSP nonce + cheap `/admin` cookie gate |
 
 ### Data model (`web/prisma/schema.prisma`)
@@ -328,7 +328,7 @@ Size and count limits live in `lib/upload-rules.ts`, shared by browser and serve
    **All complaint text is encrypted too** (`seal()` / `unseal()`): description, links, accused name/role/organisation/description/links, follow-up and update messages, internal notes. Accused names are searchable only by exact full name through a keyed hash (`nameIndex()`). Location and categories stay readable for filters.
 5. **Every admin page / action / route must call `requireAdmin(permission)` (or `adminOrNull`) and every mutation must call `audit(me, …)`.** Use `"SUPER"` for anything about accounts or permanent deletion. The middleware is only a convenience; never rely on hiding a button.
 6. **Never trust the browser's file type.** Use `sniff()` in `lib/media.ts`. Images must go through `processImage()` (this is what strips GPS).
-7. **Keep Bangla copy verbatim from the prototypes.** Labels go in `lib/labels.ts` or `src/i18n/*`, never in enum names.
+7. **Bangla copy follows [`EDITORIAL_POLICY.md`](EDITORIAL_POLICY.md)**: dignified, accurate Bangla; never invent facts or alter quotations. Labels go in `lib/labels.ts` or `src/i18n/*`, never in enum names.
 8. **Hero years:** "১৯৪৮–১৯৭৫" and the two terms "১৯৯৬–২০০১" and "২০০৯–২০২৪". **Never "১৯৯৬–২০২৪".**
 9. **Do not redesign the homepage.** `styles/home.css` is the prototype's CSS. Put changes at the end of the file, under "production additions".
 10. **Links between the homepage and other pages use plain `<a>`, not `next/link`.** This is deliberate: the homepage's global CSS would leak into other pages on client-side navigation. The ESLint rule is turned off on purpose.
