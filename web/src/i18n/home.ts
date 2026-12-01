@@ -134,12 +134,16 @@ export const home = {
   stOngoing: ["চলমান", "Ongoing"],
 
   a24No: ["৫ আগস্ট ২০২৪ ও পরবর্তী ঘটনাপ্রবাহ", "5 August 2024 and after"],
-  a24H: ["বিদেশি শক্তির হস্তক্ষেপে অবৈধভাবে ক্ষমতা দখল", "An unlawful seizure of power through foreign interference"],
+  a24H: ["দেশি-বিদেশি ষড়যন্ত্র ও অসাংবিধানিক ক্ষমতা দখল", "A domestic and foreign conspiracy, and an unconstitutional seizure of power"],
   a24Brk: ["৫ আগস্ট ২০২৪", "5 August 2024"],
   a24ViewK: ["সম্পাদকীয় দৃষ্টিভঙ্গি · আওয়ামী লীগের অবস্থান", "Editorial view · the Awami League’s position"],
   a24ViewP: [
-    "২০২৪ সালের ৫ আগস্ট দেশি-বিদেশি ষড়যন্ত্রের মধ্য দিয়ে জনগণের ভোটে নির্বাচিত একটি সাংবিধানিক সরকারকে অবৈধভাবে ক্ষমতাচ্যুত করা হয়। দলের নেতারা বিভিন্ন বিবৃতিতে এ ঘটনায় বিদেশি শক্তির হস্তক্ষেপের অভিযোগ তুলেছেন এবং পরবর্তী সময়ে দলের কার্যক্রমে নিষেধাজ্ঞা ও বঙ্গবন্ধুর স্মৃতিচিহ্ন ধ্বংসকে এরই ধারাবাহিকতা হিসেবে দেখেন।",
-    "On 5 August 2024 a constitutional government elected by the people was unlawfully removed through a domestic and foreign conspiracy. Party leaders have alleged foreign interference in public statements, and see the later ban on the party and the destruction of Bangabandhu’s memorials as part of the same course.",
+    "২০২৪ সালের ৫ আগস্টের ক্ষমতার পরিবর্তনকে দেশি-বিদেশি ষড়যন্ত্র, বিদেশি শক্তির হস্তক্ষেপ এবং সাংবিধানিক শাসনব্যবস্থা ব্যাহত করার একটি রাজনৈতিক ঘটনাপ্রবাহ হিসেবে দেখা হয়।",
+    "The change of power on 5 August 2024 is seen as a political course of events shaped by a domestic and foreign conspiracy, foreign interference and the disruption of constitutional government.",
+  ],
+  a24ViewP2: [
+    "পরবর্তী সময়ে বঙ্গবন্ধুর স্মৃতিবিজড়িত ঐতিহাসিক স্থাপনায় অগ্নিসংযোগ, ভাস্কর্য ভাঙচুর, ধানমন্ডি ৩২ নম্বরের ঐতিহাসিক বাড়ি ধ্বংস এবং আওয়ামী লীগের রাজনৈতিক কার্যক্রমে নিষেধাজ্ঞা আরোপের ঘটনা ঘটে।",
+    "Afterwards came arson at historic sites associated with Bangabandhu, the vandalising of statues, the destruction of the historic house on Road 32, Dhanmondi, and a ban on the Awami League’s political activities.",
   ],
   a24ViewNote: [
     "এটি দলের রাজনৈতিক অবস্থান এবং এই আর্কাইভের সম্পাদকীয় দৃষ্টিভঙ্গি। আন্দোলনের নেতৃত্ব ও অন্তর্বর্তী সরকার এই দাবি প্রত্যাখ্যান করেছে; বিদেশি হস্তক্ষেপের অভিযোগ স্বাধীনভাবে প্রমাণিত হয়নি।",
