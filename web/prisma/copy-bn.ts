@@ -79,6 +79,8 @@ export const EVENT_TEXT: T[] = [
   ["বাংলাদেশ জাতিসংঘে যোগ দেয়।", "জাতিসংঘের ১৩৬তম সদস্যরাষ্ট্র হিসেবে বাংলাদেশের অন্তর্ভুক্তি।", "Bangladesh joins the United Nations as its 136th member state."],
   ["জাতিসংঘ সাধারণ পরিষদে বাংলায় ভাষণ।", "জাতিসংঘ সাধারণ পরিষদে প্রথমবারের মতো বাংলায় ভাষণ।", "The first address in Bangla at the UN General Assembly."],
   ["চতুর্থ সংশোধনী ও বাকশাল: একদলীয় কাঠামো, সংবাদপত্রে বিধিনিষেধ।", "চতুর্থ সংশোধনী; বঙ্গবন্ধুর ‘দ্বিতীয় বিপ্লব’ কর্মসূচি ও বাকশাল গঠন।", "The Fourth Amendment; Bangabandhu’s “Second Revolution” programme and the formation of BAKSAL."],
+  // owner's wording, 2026-12-01 (applied after the line above)
+  ["চতুর্থ সংশোধনী; বঙ্গবন্ধুর ‘দ্বিতীয় বিপ্লব’ কর্মসূচি ও বাকশাল গঠন।", "সংবিধানের চতুর্থ সংশোধনী, বঙ্গবন্ধুর ‘দ্বিতীয় বিপ্লব’ কর্মসূচি ও জাতীয় রাজনৈতিক পুনর্গঠন।", "The Fourth Amendment to the Constitution, Bangabandhu’s “Second Revolution” programme and national political reorganisation."],
 ];
 
 /** events left out of the curated timeline (removed; restore from prisma/seed-data/data.json) */
