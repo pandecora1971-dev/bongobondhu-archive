@@ -42,7 +42,7 @@ ever wanted back.
   hand-over dates are shown inside each term.
 - Every timeline event shows its own photograph; when no authentic photograph exists it shows
   "আলোকচিত্র সংগ্রহাধীন" — a photo is never borrowed from another event and nothing AI-generated is used.
-- "৫ আগস্ট ২০২৪" (owner's revision): heading "বিদেশি শক্তির হস্তক্ষেপে অবৈধভাবে ক্ষমতা দখল" with the party's
-  account and the published statements behind it. A short note under it keeps the claim identified as the
-  party's position and records that it is disputed and not independently established. The dated timeline and
-  its photographs were removed from the page; the rows remain in `web/prisma/a24-data.ts` and the database.
+- "৫ আগস্ট ২০২৪" (owner's revision): heading "দেশি-বিদেশি ষড়যন্ত্র ও অসাংবিধানিক ক্ষমতা দখল"; the account
+  is worded as an interpretation ("…হিসেবে দেখা হয়"), followed by the documented events after it and the
+  published statements behind it. The site as a whole is declared a curated Awami League archive (footer,
+  `/editorial`). The dated timeline rows remain in `web/prisma/a24-data.ts` and the database but are not shown.

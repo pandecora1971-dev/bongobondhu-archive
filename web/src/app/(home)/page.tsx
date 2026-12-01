@@ -575,7 +575,6 @@ export default async function HomePage() {
                 <aside className="a24-view rv" aria-label={t("a24Brk")}>
                   <p>{t("a24ViewP")}</p>
                   <p>{t("a24ViewP2")}</p>
-                  <p className="note">{t("a24ViewNote")}</p>
                   <b>{t("a24Stmts")}</b>
                   <ul>
                     {A24_STATEMENTS.map((r) => (

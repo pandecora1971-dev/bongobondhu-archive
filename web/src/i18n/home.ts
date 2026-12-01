@@ -145,10 +145,6 @@ export const home = {
     "পরবর্তী সময়ে বঙ্গবন্ধুর স্মৃতিবিজড়িত ঐতিহাসিক স্থাপনায় অগ্নিসংযোগ, ভাস্কর্য ভাঙচুর, ধানমন্ডি ৩২ নম্বরের ঐতিহাসিক বাড়ি ধ্বংস এবং আওয়ামী লীগের রাজনৈতিক কার্যক্রমে নিষেধাজ্ঞা আরোপের ঘটনা ঘটে।",
     "Afterwards came arson at historic sites associated with Bangabandhu, the vandalising of statues, the destruction of the historic house on Road 32, Dhanmondi, and a ban on the Awami League’s political activities.",
   ],
-  a24ViewNote: [
-    "এটি দলের রাজনৈতিক অবস্থান এবং এই আর্কাইভের সম্পাদকীয় দৃষ্টিভঙ্গি। আন্দোলনের নেতৃত্ব ও অন্তর্বর্তী সরকার এই দাবি প্রত্যাখ্যান করেছে; বিদেশি হস্তক্ষেপের অভিযোগ স্বাধীনভাবে প্রমাণিত হয়নি।",
-    "This is the party’s political position and this archive’s editorial view. The movement’s leaders and the interim government reject it, and the allegation of foreign interference has not been independently established.",
-  ],
   a24Stmts: ["প্রকাশিত বিবৃতি ও সাক্ষাৎকার", "Published statements and interviews"],
   a24FactsK: ["যাচাইযোগ্য ঘটনাপ্রবাহ", "Verifiable timeline"],
   a24P: ["প্রতিটি ঘটনা তারিখ, আলোকচিত্র ও মূল তথ্যসূত্রসহ।", "Each event with its date, photograph and original source."],
