@@ -1,6 +1,5 @@
 import type { PrismaClient } from "@prisma/client";
 import { bnLongDate, parseBnDate } from "../src/lib/bn";
-import { commonsPage, commonsUrl, isFile } from "./history-media";
 
 /**
  * Timeline expansion (owner's brief, 2026-12-01): every major milestone 1948–1975 with its full date,
@@ -59,14 +58,7 @@ export const DATE_FIXES: [string, string, string, string][] = [
   ["স্বাধীনতার ঘোষণা-সংক্রান্ত", "২৫ মার্চ ১৯৭১", "১৯৭১ সালের ২৬ মার্চ", "26 Mar 1971"], // same event before the editorial pass
 ];
 
-/** photos for events (Commons file → event by date). Existing chapter photos are re-tied; others are added. */
-export const EVENT_PHOTOS: { c: number; date: string; file: string; alt: string; license?: string; unhide?: boolean }[] = [
-  { c: 2, date: "১৯৬৩ সালের ৫ ডিসেম্বর", file: "রেসকোর্স_ময়দানে_হোসেন_শহীদ_সোহ্‌রাওয়ার্দীর_জানাজা_(১৯৬৩).jpg", alt: "রেসকোর্স ময়দানে সোহরাওয়ার্দীর জানাজা, ৮ ডিসেম্বর ১৯৬৩" },
-  { c: 4, date: "১৯৭১ সালের ১৬ ডিসেম্বর", file: "Pakistan_Instrument_of_Surrender_signed_by_A_A_K_Niazi_and_Jagjit_Singh_Aurora_at_Ramna_Race_Course_Maidan_1971-12-16_(PID-h0029).jpg", alt: "রেসকোর্স ময়দানে আত্মসমর্পণের দলিলে সই, ১৬ ডিসেম্বর ১৯৭১" },
-  { c: 4, date: "১৯৭১ সালের ১৬ ডিসেম্বর", file: "Bangladesh_Liberation_War_independence_celebration_Dohar_Dhaka_1971-12-16_(PID-h0039).jpg", alt: "বিজয় উদযাপন, দোহার, ১৬ ডিসেম্বর ১৯৭১" },
-  { c: 4, date: "১৯৭১ সালের ১৪ ডিসেম্বর", file: "Martyred_Intellectuals_Memorial_Rayerbazar.jpg", alt: "রায়েরবাজার শহীদ বুদ্ধিজীবী স্মৃতিসৌধ", license: "CC BY-SA 4.0" },
-  { c: 5, date: "১৯৭২ সালের ১৯ মার্চ", file: "Sheikh_Mujibur_Rahman_greets_Indira_Gandhi_Dhaka_Airport_1972-03-19_(PID-h0051).jpg", alt: "ঢাকা বিমানবন্দরে ইন্দিরা গান্ধীকে স্বাগত জানাচ্ছেন বঙ্গবন্ধু, ১৯ মার্চ ১৯৭২", unhide: true },
-];
+// Photos are tied to events by key in prisma/event-photos.ts.
 
 type Key = [number, number, number];
 const cmp = (a: Key, b: Key) => a[0] - b[0] || a[1] - b[1] || a[2] - b[2];
@@ -129,26 +121,7 @@ export async function applyTimeline(db: PrismaClient, apply: boolean) {
     if (moved) out.push(`order ✎ chapter ${ch.order}: ${moved} event(s) re-ordered by date`);
   }
 
-  // 5. photos for events
-  const assets = await db.mediaAsset.findMany({ where: { ownerType: "CHAPTER" } });
-  const fresh = apply ? await db.historyChapter.findMany({ orderBy: { order: "asc" }, include: { events: true } }) : chapters;
-  for (const p of EVENT_PHOTOS) {
-    const ch = fresh[p.c];
-    const e = ch?.events.find((x) => x.dateBn === p.date);
-    if (!ch || !e) { out.push(`photo ? event ${p.date} not found${apply ? "" : " (added on --apply)"}`); continue; }
-    const have = assets.find((a) => isFile(a.externalUrl, p.file));
-    const slot = `ev:${e.id}`;
-    if (have && have.slot === slot && have.ownerId === ch.id && !have.hidden) { out.push(`photo = already    ${p.date}`); continue; }
-    out.push(`photo ${have ? "↺ link" : "+ add "}  ${p.date}  ${p.file.slice(0, 50)}`);
-    if (!apply) continue;
-    if (have) await db.mediaAsset.update({ where: { id: have.id }, data: { ownerId: ch.id, slot, alt: p.alt, caption: p.alt, ...(p.unhide ? { hidden: false } : {}) } });
-    else
-      await db.mediaAsset.create({
-        data: {
-          state: "READY", kind: "IMAGE", ownerType: "CHAPTER", ownerId: ch.id, slot, sort: 50, alt: p.alt, caption: p.alt,
-          externalUrl: commonsUrl(p.file), credit: "Wikimedia Commons", license: p.license ?? "Public domain", sourceUrl: commonsPage(p.file),
-        },
-      });
-  }
+  // 5. photos are tied to events by key in prisma/event-photos.ts
+
   return out;
 }

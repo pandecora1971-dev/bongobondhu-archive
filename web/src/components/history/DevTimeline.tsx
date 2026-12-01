@@ -6,7 +6,7 @@ export type DevItem = {
   date: string;
   text: string;
   status: string;
-  photo?: { full: string; thumb: string; alt: string; credit: string; source: string };
+  photo?: { full: string; thumb: string; alt: string; credit: string; license: string; source: string; cls: string; date: string };
   ref?: { label: string; url: string };
 };
 export type DevGroup = { id: string; title: string; sub: string; dates: string; items: DevItem[] };
@@ -29,7 +29,7 @@ function Shot({ src, alt }: { src: string; alt: string }) {
  * (IntersectionObserver), fading between photos. Entries without an authentic photo show
  * "আলোকচিত্র সংগ্রহাধীন". Clicking the photo opens it large (PhotoLightbox handles figure.zoom).
  */
-export default function DevTimeline({ groups, pending, srcLabel }: { groups: DevGroup[]; pending: string; srcLabel: string }) {
+export default function DevTimeline({ groups, pending, srcLabel, dateLabel }: { groups: DevGroup[]; pending: string; srcLabel: string; dateLabel: string }) {
   const all = groups.flatMap((g) => g.items);
   const [active, setActive] = useState(all[0]?.id ?? "");
   const refs = useRef(new Map<string, HTMLElement>());
@@ -72,7 +72,7 @@ export default function DevTimeline({ groups, pending, srcLabel }: { groups: Dev
                   {/* on small screens the photo sits under its entry */}
                   <div className="dtl-inline">
                     {x.photo ? (
-                      <figure className="zoom" data-full={x.photo.full} data-date={x.date} data-cap={x.photo.alt} data-credit={x.photo.credit} data-source={x.photo.source}>
+                      <figure className="zoom" data-full={x.photo.full} data-date={x.date} data-cap={x.photo.alt} data-credit={x.photo.credit} data-source={x.photo.source} data-cls={x.photo.cls || undefined} data-pdate={x.photo.date || undefined} data-license={x.photo.license || undefined}>
                         <Shot src={x.photo.thumb} alt={x.photo.alt} />
                       </figure>
                     ) : (
@@ -90,7 +90,7 @@ export default function DevTimeline({ groups, pending, srcLabel }: { groups: Dev
         {all.map((x, i) => Math.abs(i - at) > 1 ? null : (
           <div key={x.id} className={`dtl-card ${x.id === cur?.id ? "on" : ""}`} aria-hidden={x.id !== cur?.id}>
             {x.photo ? (
-              <figure className="zoom" data-full={x.photo.full} data-date={x.date} data-cap={x.photo.alt} data-credit={x.photo.credit} data-source={x.photo.source}>
+              <figure className="zoom" data-full={x.photo.full} data-date={x.date} data-cap={x.photo.alt} data-credit={x.photo.credit} data-source={x.photo.source} data-cls={x.photo.cls || undefined} data-pdate={x.photo.date || undefined} data-license={x.photo.license || undefined}>
                 <Shot src={x.photo.thumb} alt={x.photo.alt} />
               </figure>
             ) : (
@@ -98,7 +98,12 @@ export default function DevTimeline({ groups, pending, srcLabel }: { groups: Dev
             )}
             <p className="dtl-cap">
               <b>{x.date}</b> {x.photo ? `· ${x.photo.alt}` : ""}
-              {x.photo && <> · <a href={x.photo.source} target="_blank" rel="noopener noreferrer">{x.photo.credit}</a></>}
+              {x.photo && (
+                <span className="dtl-meta">
+                  {x.photo.cls && <em>{x.photo.cls}</em>}
+                  {x.photo.date && <> {dateLabel}: {x.photo.date} ·</>} <a href={x.photo.source} target="_blank" rel="noopener noreferrer">{x.photo.credit}</a> · {x.photo.license}
+                </span>
+              )}
             </p>
           </div>
         ))}

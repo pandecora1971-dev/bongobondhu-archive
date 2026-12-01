@@ -18,7 +18,7 @@ import HomeEngine from "@/components/home/HomeEngine";
 import PhotoLightbox from "@/components/ui/PhotoLightbox";
 import { memorialHoles } from "@/components/home/holes";
 import { FOCUS } from "../../../prisma/portraits";
-import { LIBERATION, commonsImg, commonsPage, decDateBn, decDateEn } from "@/lib/history-extra";
+import { CLS_LABEL, LIBERATION, commonsImg, commonsPage, decDateBn, decDateEn } from "@/lib/history-extra";
 import { STATUS, TERMS, eventsOfTerm } from "@/lib/dev-timeline";
 import { A24_STATEMENTS } from "@/lib/a24-view";
 import "@/styles/home.css";
@@ -43,6 +43,7 @@ export default async function HomePage() {
   const allIdx = H.index.flatMap((c) => c.items).filter((x) => x[2] !== "A");
   const cnt = (k: string) => allIdx.filter((x) => x[2] === k).length;
   const roadItems = H.milestones.filter((m) => m.roadOrder != null).sort((a, b) => a.roadOrder! - b.roadOrder!);
+  const clsLabel = (c: string) => (c === "EVENT" ? t("clsEvent") : c === "RELATED" ? t("clsRelated") : c === "DOCUMENT" ? t("clsDocument") : "");
   const places = [
     ...H.stops.map((s) => ({ k: "h" as const, ll: [s.lng, s.lat] as [number, number], y: [s.yBn, s.yEn] as [string, string], b: s.titleBn, e: s.titleEn, db: s.descBn, de: s.descEn })),
     // district towns freed in December 1971 (verified dates, src/lib/history-extra.ts)
@@ -231,25 +232,43 @@ export default async function HomePage() {
                   <div className="wheel-box">
                     <div className="wheel">
                       {c.wheel.map((o, k) => {
-                        // one card per event: its own photo, or "আলোকচিত্র সংগ্রহাধীন"
+                        // one card per event: its own photo, an archival document, or "আলোকচিত্র সংগ্রহাধীন"
                         const ev = c.events[k];
                         const date = p(ev.dateBn, ev.dateEn);
                         const cap = o ? p(o.caption || o.alt, o.alt || o.caption) : "";
+                        const doc = o && o.kind !== "IMAGE";
+                        const cls = o ? clsLabel(o.classification) : "";
+                        const meta = o ? [cls, o.photoDate && `${t("photoDate")}: ${o.photoDate}`].filter(Boolean).join(" · ") : "";
                         return (
                           <figure
                             key={ev.id}
                             style={css({ "--k": k })}
-                            className={o ? "zoom" : undefined}
-                            data-full={o?.src}
+                            className={o && !doc ? "zoom" : doc ? "doc" : undefined}
+                            data-full={o && !doc ? o.src : undefined}
                             data-date={date}
                             data-cap={cap || undefined}
                             data-credit={o?.credit || undefined}
                             data-source={o?.sourceUrl || undefined}
+                            data-cls={cls || undefined}
+                            data-pdate={o?.photoDate || undefined}
+                            data-license={o?.license || undefined}
                           >
-                            {o ? <Pic img={o} sizes="(max-width:860px) 170px, 330px" /> : <Placeholder label={t("photoPending")} />}
+                            {!o ? (
+                              <Placeholder label={t("photoPending")} />
+                            ) : doc ? (
+                              <a className="doc-card" href={o.sourceUrl} target="_blank" rel="noopener noreferrer">
+                                <small>{cls}</small>
+                                <b>{cap}</b>
+                                <span>{o.credit}</span>
+                                <em>{t("docOpen")} ↗</em>
+                              </a>
+                            ) : (
+                              <Pic img={o} sizes="(max-width:860px) 170px, 330px" />
+                            )}
                             <figcaption>
                               <b>{date}</b>
-                              {cap && ` · ${cap}`}
+                              {cap && !doc && ` · ${cap}`}
+                              {meta && <span className="cls">{meta}</span>}
                             </figcaption>
                           </figure>
                         );
@@ -473,7 +492,8 @@ export default async function HomePage() {
                             <div className="ph">
                               {shots.map((e) => (
                                 <figure key={e.dateEn + e.photo!.file} className="zoom" data-full={commonsImg(e.photo!.file, 1600)} data-date={p(e.dateBn, e.dateEn)}
-                                  data-cap={e.photo!.alt} data-credit={`${e.photo!.credit} · ${e.photo!.license}`} data-source={commonsPage(e.photo!.file)}>
+                                  data-cap={e.photo!.alt} data-credit={e.photo!.credit} data-license={e.photo!.license} data-source={commonsPage(e.photo!.file)}
+                                  data-cls={e.photo!.cls ? p(...CLS_LABEL[e.photo!.cls]) : undefined} data-pdate={e.photo!.date}>
                                   <img src={commonsImg(e.photo!.file, 320)} alt={e.photo!.alt} loading="lazy" decoding="async" referrerPolicy="no-referrer" />
                                 </figure>
                               ))}
@@ -768,7 +788,7 @@ export default async function HomePage() {
       </footer>
 
       <GiveModal lang={lang} />
-      <PhotoLightbox labels={{ close: t("close"), source: t("photoSource"), enlarge: t("enlarge") }} />
+      <PhotoLightbox labels={{ close: t("close"), source: t("photoSource"), enlarge: t("enlarge"), date: t("photoDate"), license: t("photoLicense") }} />
       <HomeEngine lang={lang} />
     </>
   );

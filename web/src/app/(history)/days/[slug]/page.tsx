@@ -40,7 +40,7 @@ export default async function Day({ params }: { params: Promise<{ slug: string }
           <p className={s.eyebrow}>{d.observedBn ? p(d.observedBn, d.observedEn!) : p("স্মরণীয় দিন", "Landmark day")}</p>
           <h1 className={s.h1}>{p(d.titleBn, d.titleEn)}</h1>
           <p className={s.lead} style={{ fontWeight: 600 }}>{p(d.dateBn, d.dateEn)}</p>
-          <div style={{ marginTop: 28 }}><PhotoFigure photo={d.photo} /></div>
+          <div style={{ marginTop: 28 }}><PhotoFigure photo={d.photo} en={en} /></div>
           {(en ? d.en : d.bn).map((t, k) => (
             <p key={k} style={{ marginTop: 18, fontSize: 19, lineHeight: 1.7 }}>{t}</p>
           ))}

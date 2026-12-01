@@ -35,7 +35,7 @@ export default async function December() {
       </section>
       <section className={`${s.feed} ${s.gut}`}>
         <HistoryNav en={en} here="december" />
-        <div style={{ maxWidth: 820, marginTop: 16 }}><PhotoFigure photo={victory.photo} /></div>
+        <div style={{ maxWidth: 820, marginTop: 16 }}><PhotoFigure photo={victory.photo} en={en} /></div>
         <ol style={{ listStyle: "none", padding: 0, margin: "32px 0 0", maxWidth: 820 }}>
           {days.map((d) => {
             const ev = DECEMBER_1971.filter((x) => x.d === d);

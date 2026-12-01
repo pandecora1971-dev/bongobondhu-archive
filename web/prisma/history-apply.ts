@@ -1,5 +1,5 @@
 import type { PrismaClient } from "@prisma/client";
-import { HISTORY_DATES, HISTORY_HIDE, HISTORY_PHOTOS, commonsPage, commonsUrl, isFile } from "./history-media";
+import { HISTORY_DATES, HISTORY_HIDE, isFile } from "./history-media";
 import { EVENT_REMOVE, EVENT_TEXT } from "./copy-bn";
 import { bnLongDate } from "../src/lib/bn";
 
@@ -26,32 +26,8 @@ export async function applyHistory(db: PrismaClient, apply: boolean) {
     if (apply) await db.timelineEvent.update({ where: { id: e.id }, data: { dateBn: d.bn, dateEn: d.en, ...(d.order != null ? { order: d.order } : {}) } });
   }
 
-  // 2. photos
+  // 2. photos are tied to events by key in prisma/event-photos.ts
   const assets = await db.mediaAsset.findMany({ where: { ownerType: "CHAPTER" } });
-  const sortIn = new Map<number, number>();
-  for (const p of HISTORY_PHOTOS) {
-    const ch = chapters[p.c];
-    const e = ev(p.c, p.event);
-    if (!ch || !e) { out.push(`photo ? event not found ch${p.c} "${p.event}…"`); continue; }
-    const sort = sortIn.get(p.c) ?? 0;
-    sortIn.set(p.c, sort + 1);
-    const data = { ownerId: ch.id, slot: `ev:${e.id}`, sort, alt: p.alt, caption: p.alt, hidden: false };
-    const have = assets.find((a) => isFile(a.externalUrl, p.file));
-    if (have) {
-      const moved = have.ownerId !== ch.id ? " (moved from another chapter)" : "";
-      out.push(`photo ↺ link  ${e.dateBn.padEnd(18)} ${p.file.slice(0, 60)}${moved}`);
-      if (apply) await db.mediaAsset.update({ where: { id: have.id }, data });
-    } else {
-      out.push(`photo + add   ${e.dateBn.padEnd(18)} ${p.file.slice(0, 60)}`);
-      if (apply)
-        await db.mediaAsset.create({
-          data: {
-            ...data, state: "READY", kind: "IMAGE", ownerType: "CHAPTER", externalUrl: commonsUrl(p.file),
-            credit: "Wikimedia Commons", license: p.license ?? "Public domain", sourceUrl: commonsPage(p.file),
-          },
-        });
-    }
-  }
 
   // 3. photos that match no event
   for (const f of HISTORY_HIDE) {

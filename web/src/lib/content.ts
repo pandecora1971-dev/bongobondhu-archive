@@ -68,6 +68,13 @@ export type Img = {
   w: number | null;
   h: number | null;
   sort: number;
+  /** IMAGE, or a link-only archival document (PDF kind) */
+  kind: string;
+  license: string;
+  /** when the photo was taken / the document dated */
+  photoDate: string;
+  /** EVENT · RELATED · DOCUMENT (see prisma/event-photos.ts) */
+  classification: string;
 };
 
 export const toImg = (a: MediaAsset): Img => ({
@@ -79,6 +86,10 @@ export const toImg = (a: MediaAsset): Img => ({
   credit: a.credit ?? "",
   caption: a.caption ?? "",
   sourceUrl: a.sourceUrl ?? "",
+  kind: a.kind,
+  license: a.license ?? "",
+  photoDate: a.photoDate ?? "",
+  classification: a.classification ?? "",
   w: a.width,
   h: a.height,
   sort: a.sort,
@@ -168,7 +179,7 @@ async function loadHome() {
 }
 
 // bump the key whenever the cached shape changes, so a new deploy never reads an old cache entry
-export const getHome = unstable_cache(loadHome, ["home-v2"], { tags: ["home"], revalidate: 3600 });
+export const getHome = unstable_cache(loadHome, ["home-v3"], { tags: ["home"], revalidate: 3600 });
 export type Home = Awaited<ReturnType<typeof loadHome>>;
 
 export const invalidateHome = () => revalidateTag("home");

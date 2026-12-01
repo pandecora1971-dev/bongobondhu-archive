@@ -1,5 +1,5 @@
 import s from "@/components/forms/forms.module.css";
-import { commonsImg, commonsPage, type Photo, type Ref } from "@/lib/history-extra";
+import { CLS_LABEL, commonsImg, commonsPage, type Photo, type Ref } from "@/lib/history-extra";
 
 export const pick = (en: boolean) => (bn: string, eng: string) => (en ? eng : bn);
 
@@ -24,13 +24,14 @@ export function HistoryNav({ en, here }: { en: boolean; here: "days" | "december
   );
 }
 
-export function PhotoFigure({ photo, w = 1280 }: { photo: Photo; w?: number }) {
+export function PhotoFigure({ photo, w = 1280, en = false }: { photo: Photo; w?: number; en?: boolean }) {
   return (
     <figure style={{ margin: 0 }}>
       <img src={commonsImg(photo.file, w)} alt={photo.alt} loading="lazy" decoding="async" referrerPolicy="no-referrer"
         style={{ width: "100%", height: "auto", borderRadius: 6, display: "block", background: "#e8e3d8" }} />
       <figcaption className={s.meta} style={{ marginTop: 8 }}>
-        {photo.alt} ·{" "}
+        {photo.cls && <b style={{ marginRight: 6 }}>{CLS_LABEL[photo.cls][en ? 1 : 0]}</b>}
+        {photo.alt}{photo.date ? ` (${photo.date})` : ""} ·{" "}
         <a href={commonsPage(photo.file)} target="_blank" rel="noopener noreferrer">{photo.credit}</a> · {photo.license}
       </figcaption>
     </figure>

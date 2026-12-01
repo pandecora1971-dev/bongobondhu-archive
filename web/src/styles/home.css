@@ -746,3 +746,12 @@ details.term{display:block}
 .a24.solo{grid-template-columns:1fr}
 .a24.solo .a24-l{position:static}
 .a24.solo .a24-view{max-width:760px}
+/* archival classification and document cards on the photo wheel */
+.wheel figcaption .cls{display:block;margin-top:2px;opacity:.85;font-size:11px}
+.wheel figure.doc{background:#f7f4ee}
+.doc-card{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:26px 22px 60px;text-decoration:none;color:#1c1b18;background:repeating-linear-gradient(0deg,#f7f4ee 0 28px,#efe9dc 28px 29px)}
+.doc-card small{align-self:flex-start;padding:2px 8px;border-radius:3px;background:#1c1b18;color:#f0c674;font-size:12px;font-weight:700}
+.doc-card b{font-family:var(--serif);font-size:20px;line-height:1.35;font-weight:600}
+.doc-card span{font-size:13px;color:#5f5b52}
+.doc-card em{font-style:normal;font-size:14px;font-weight:600;color:color-mix(in oklch,var(--c) 75%,#000)}
+.wheel figure.doc figcaption{background:linear-gradient(0deg,rgba(28,27,24,.85),transparent)}

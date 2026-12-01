@@ -46,58 +46,7 @@ export const HISTORY_DATES: { c: number; text: string; from: string; bn: string;
   { c: 5, text: "চতুর্থ সংশোধনী", from: "১৯৭৫", bn: "২৫ জানুয়ারি ১৯৭৫", en: "25 Jan 1975" },
 ];
 
-/**
- * Photo → event. `file` is the Wikimedia Commons file name (public domain unless noted).
- * A photo already in the chapter (matched by file name in its link) is re-tied; otherwise it is added
- * as an external link. A photo found in another chapter is moved here. `event` = start of the event's Bangla text.
- */
-export const HISTORY_PHOTOS: { c: number; event: string; file: string; alt: string; license?: string }[] = [
-  // ১৯৪৮–১৯৫২
-  { c: 0, event: "ঢাকা বিশ্ববিদ্যালয়ের চতুর্থ", file: "Sheikh_Mujibur_Rahman1949.jpg", alt: "শেখ মুজিবুর রহমান, ১৯৪৯" },
-  { c: 0, event: "আওয়ামী মুসলিম লীগের যুগ্ম", file: "Mujib_with_Suhrawardy1949.jpg", alt: "হোসেন শহীদ সোহরাওয়ার্দীর সঙ্গে শেখ মুজিব, ১৯৪৯" },
-  { c: 0, event: "কারাবন্দি অবস্থায়", file: "Sheikh_Mujibur_Rahman_in_1950.jpg", alt: "শেখ মুজিবুর রহমান, ১৯৫০" },
-  { c: 0, event: "কারাগারে অনশন", file: "Bengali_language_movement_in_1952.jpg", alt: "ভাষা আন্দোলন, ২১ ফেব্রুয়ারি ১৯৫২" },
-  { c: 0, event: "কারাগারে অনশন", file: "1952_Bengali_Language_movement.jpg", alt: "ভাষা আন্দোলনের মিছিল, ১৯৫২" },
-  // ১৯৫৩–১৯৫৮
-  { c: 1, event: "আওয়ামী মুসলিম লীগের সাধারণ", file: "Sheikh_Mujibur_Rahman_in_May_1953.jpg", alt: "আরমানিটোলায় শেখ মুজিবুর রহমান, ১৯৫৩" },
-  { c: 1, event: "যুক্তফ্রন্টের নির্বাচনী", file: "Rally_on_21Feb1954_Abdul_Hamid_and_Bangabandhu.jpg", alt: "মওলানা ভাসানী ও শেখ মুজিব, ২১ ফেব্রুয়ারি ১৯৫৪" },
-  { c: 1, event: "যুক্তফ্রন্টের নির্বাচনী", file: "Sheikh_Mujibur_Rahman_and_Huseyn_Shaheed_Suhrawardy_visiting_Rajshahi_1954_(PID-h0010).jpg", alt: "সোহরাওয়ার্দীর সঙ্গে রাজশাহীতে শেখ মুজিব, ১৯৫৪" },
-  { c: 1, event: "যুক্তফ্রন্টের নির্বাচনী", file: "Huseyn_Shaheed_Suhrawarthy_and_Sheikh_Mujibur_Rahman_in_1954.jpg", alt: "সোহরাওয়ার্দী ও শেখ মুজিব, ১৯৫৪" },
-  { c: 1, event: "পূর্ববাংলা আইনসভার", file: "1954_east_bengal_cabinet.jpg", alt: "পূর্ববাংলার মন্ত্রিসভা, ১৯৫৪" },
-  { c: 1, event: "পূর্ববাংলা আইনসভার", file: "Sheikh_Mujibur_Rahman_in_19954.jpg", alt: "শেখ মুজিবুর রহমান, ১৯৫৪" },
-  { c: 1, event: "পূর্ব পাকিস্তানের প্রাদেশিক", file: "Sheikh_Mujib_in_China.jpg", alt: "পিকিংয়ে চৌ এন-লাইয়ের সঙ্গে শেখ মুজিব, ১৯৫৬" },
-  { c: 1, event: "দলীয় সাংগঠনিক কাজে", file: "Sheikh_Mujibur_Rahman_with_Chairman_Mao_Zedong,_the_then_leader_of_New_China,_in_1957.jpg", alt: "মাও সে-তুংয়ের সঙ্গে শেখ মুজিব, ১৯৫৭" },
-  // ১৯৫৯–১৯৬৫
-  { c: 2, event: "আইয়ুব খানের সামরিক", file: "Suhrawardy_photographing_country_envisioning_Shaheed_Huseyn_Shaheed_Suhrawardy_and_Sheikh_Mujib_(PID-h0014).jpg", alt: "সোহরাওয়ার্দী ও শেখ মুজিব" },
-  // ১৯৬৬–১৯৬৯
-  { c: 3, event: "ঐতিহাসিক ছয় দফা", file: "Sheikh_Mujibur_Rahman_Announcing_6_Points_At_Lahore.jpg", alt: "লাহোরে ছয় দফা উত্থাপন, ৫ ফেব্রুয়ারি ১৯৬৬" },
-  { c: 3, event: "আওয়ামী লীগের সভাপতি", file: "Sheikh_Mujibur_Rahman_explaining_Six_Point_at_Eden_Hotel_Ground_on_20_March_1966.jpg", alt: "ইডেন হোটেল প্রাঙ্গণে ছয় দফা ব্যাখ্যা, ২০ মার্চ ১৯৬৬" },
-  { c: 3, event: "আওয়ামী লীগের সভাপতি", file: "Mujib_in_Jessore_with_Mosharraf_and_kadir_(1966).jpg", alt: "যশোর বার লাইব্রেরিতে শেখ মুজিব, ১৭ এপ্রিল ১৯৬৬" },
-  { c: 3, event: "আগরতলা ষড়যন্ত্র", file: "Mass_uprising_1969_Dhaka_University_2.jpg", alt: "আসাদ হত্যার পর ঢাকা বিশ্ববিদ্যালয়ের মিছিল, ২৫ জানুয়ারি ১৯৬৯" },
-  { c: 3, event: "আগরতলা ষড়যন্ত্র", file: "Security_forces_carrying_a_protester_during_the_1969_East_Pakistan_mass_uprising.jpg", alt: "আগরতলা মামলা প্রত্যাহারের দাবিতে আন্দোলন, ১৯৬৯" },
-  { c: 3, event: "আগরতলা ষড়যন্ত্র", file: "SufiaKamalLeadingAProcessionDuring1969.jpg", alt: "গণঅভ্যুত্থানে সুফিয়া কামালের নেতৃত্বে মিছিল, ১৯৬৯" },
-  { c: 3, event: "গণঅভ্যুত্থানের প্রেক্ষাপটে", file: "Release_of_Sheikh_Mujib_from_Prison.jpg", alt: "কারামুক্ত শেখ মুজিব, ১৯৬৯" },
-  { c: 3, event: "গণঅভ্যুত্থানের প্রেক্ষাপটে", file: "Agartala_Conspiracy_Case_Release,_Mohiuddin_Ahmad,_Maulana_Bhashani,_Sheikh_Mujib,_Maulana_Abdur_Rashid_Tarkabagish,_Central_Shaheed_Minar_(PID-h0035).jpg", alt: "মুক্তির পর কেন্দ্রীয় শহীদ মিনারে শেখ মুজিব, ১৯৬৯" },
-  { c: 3, event: "জনসমাবেশে ‘বঙ্গবন্ধু’", file: "MujibRecognizedAsBangabandhuIn1969.jpg", alt: "‘বঙ্গবন্ধু’ উপাধি প্রদান, ২৩ ফেব্রুয়ারি ১৯৬৯" },
-  // ১৯৭০–১৯৭১
-  { c: 4, event: "আওয়ামী লীগের নির্বাচনী", file: "1970_Pakistani_General_Election_Bangabandhu_delivering_speech_on_radio_television_(PID-h0020).jpg", alt: "বেতার ও টেলিভিশনে নির্বাচনী ভাষণ, ১৯৭০" },
-  { c: 4, event: "সাধারণ নির্বাচনে", file: "Sheikh_Mujibur_Rahman_casting_ballot_1970_election.jpg", alt: "ভোট দিচ্ছেন শেখ মুজিব, ৭ ডিসেম্বর ১৯৭০" },
-  { c: 4, event: "সাধারণ নির্বাচনে", file: "Sheikh_Mujibur_Rahman_1970_election_result.jpg", alt: "নির্বাচনের ফল শুনছেন শেখ মুজিব ও তাজউদ্দীন আহমদ, ১৯৭০" },
-  { c: 4, event: "জাতীয় পরিষদের অধিবেশন", file: "Sheikh_Mujibur_Rahman_on_3_March_1971.jpg", alt: "অসহযোগ আন্দোলনের ভাষণ, ৩ মার্চ ১৯৭১" },
-  { c: 4, event: "রেসকোর্স ময়দানে", file: "Sheikh_Mujibur_Rahman_Delivering_7_March_Speech_of_Sheikh_Mujibur_Rahman_at_Ramna_Race_Course_Dhaka_1971-03-07_(PID-0033891).jpg", alt: "রেসকোর্স ময়দানে ৭ মার্চের ভাষণ, ১৯৭১" },
-  { c: 4, event: "রেসকোর্স ময়দানে", file: "Mujibur_Rahman_7th_March_Speech_Race_Course_Maidan_1971-03-07_(PID-h003).jpg", alt: "৭ মার্চের ভাষণ, ১৯৭১" },
-  { c: 4, event: "স্বাধীনতার ঘোষণা", file: "Sheikh_Mujib_under_Pakistani_military_custody_in_1971.jpg", alt: "করাচি বিমানবন্দরে পাকিস্তানি সেনা হেফাজতে শেখ মুজিব, ৪ এপ্রিল ১৯৭১" },
-  { c: 4, event: "পাকিস্তানে বন্দি", file: "Provisional_Government_of_BD.jpg", alt: "মুজিবনগর স্মৃতিসৌধের ভাস্কর্য: ১৭ এপ্রিল ১৯৭১-এর গার্ড অব অনার", license: "CC BY-SA 4.0" },
-  { c: 4, event: "পাকিস্তানে বন্দি", file: "Provisional_Government_of_BD_(2).jpg", alt: "মুজিবনগর স্মৃতিসৌধের ভাস্কর্য", license: "CC BY-SA 4.0" },
-  // ১৯৭২–১৯৭৫
-  { c: 5, event: "পাকিস্তানের কারাগার থেকে", file: "Sheikh_Mujibur_Rahman_returns_to_Bangladesh_1972-01-10_(PID-h0047).jpg", alt: "স্বদেশ প্রত্যাবর্তন, ১০ জানুয়ারি ১৯৭২" },
-  { c: 5, event: "যুদ্ধবিধ্বস্ত দেশ", file: "Bindu_Basini_Government_Boys_High_School_Tangail_arms_surrender_ceremony_with_Mujibur_Rahman_and_others_1972-02-17_(PID-h007).jpg", alt: "টাঙ্গাইলে মুক্তিযোদ্ধাদের অস্ত্র সমর্পণ, ১৭ ফেব্রুয়ারি ১৯৭২" },
-  { c: 5, event: "যুদ্ধবিধ্বস্ত দেশ", file: "Sheikh_Mujibur_Rahman,_Tajuddin_Ahmad,_and_Others_Discuss_Sylhet_Flood_Relief,_1972-08-04_(PID-h006).jpg", alt: "সিলেটের বন্যাত্রাণ নিয়ে আলোচনা, ৪ আগস্ট ১৯৭২" },
-  { c: 5, event: "পরিকল্পনা কমিশন", file: "Kudrat-i-Khuda_presenting_Education_Commission_Report_to_Sheikh_Mujibur_Rahman_1972_(PID-h0025).jpg", alt: "ড. কুদরাত-এ-খুদা শিক্ষা কমিশনের প্রতিবেদন হস্তান্তর করছেন" },
-  { c: 5, event: "ব্যাংক ও গুরুত্বপূর্ণ", file: "Mujibur_Rahman_and_Tajuddin_Ahmed_with_Leaders_and_Officers,_1972-03-26_(PID-h0042).jpg", alt: "শেখ মুজিব ও তাজউদ্দীন আহমদ, ২৬ মার্চ ১৯৭২" },
-  { c: 5, event: "নতুন সংবিধানের অধীনে", file: "Sheikh_Mujibur_Rahman_speaking_in_Bangladesh_Parliament_(PID-h0045).jpg", alt: "জাতীয় সংসদে ভাষণ দিচ্ছেন শেখ মুজিব" },
-  { c: 5, event: "জাতিসংঘ সাধারণ পরিষদে", file: "Sheikh_Mujibur_Rahman_speech_United_Nations_1974_(PID-h0033).jpg", alt: "জাতিসংঘ সাধারণ পরিষদে বাংলায় ভাষণ, ১৯৭৪" },
-];
+// Photos are tied to events by key in prisma/event-photos.ts.
 
 // (the 1963 janaza, 16 December and 19 March 1972 photos are tied to their events in prisma/timeline-add.ts)
 /** photos that match no event on the timeline — hidden (not deleted; an admin can show them again) */

@@ -5,7 +5,13 @@
  */
 
 export type Ref = { label: string; url: string };
-export type Photo = { file: string; alt: string; credit: string; license: string };
+/** cls: ঘটনার আলোকচিত্র (EVENT) · প্রাসঙ্গিক আলোকচিত্র (RELATED) · ঐতিহাসিক দলিল (DOCUMENT); date: when it was taken / dated */
+export type Photo = { file: string; alt: string; credit: string; license: string; cls?: "EVENT" | "RELATED" | "DOCUMENT"; date?: string };
+export const CLS_LABEL: Record<string, [string, string]> = {
+  EVENT: ["ঘটনার আলোকচিত্র", "Photograph of the event"],
+  RELATED: ["প্রাসঙ্গিক আলোকচিত্র", "Related photograph"],
+  DOCUMENT: ["ঐতিহাসিক দলিল", "Historical document"],
+};
 
 export const commonsImg = (file: string, w = 1280) => `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(file)}?width=${w}`;
 export const commonsPage = (file: string) => `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(file)}`;
@@ -211,6 +217,20 @@ export const FEATURED_DAYS: FeaturedDay[] = [
     ],
   },
 ];
+
+/** classification and photo date for the featured days' photographs */
+const FEATURED_META: Record<string, Pick<Photo, "cls" | "date">> = {
+  "7-march": { cls: "EVENT", date: "১৯৭১ সালের ৭ মার্চ" },
+  "26-march": { cls: "RELATED", date: "১৯৭১ সালের ৪ এপ্রিল" },
+  "10-april": { cls: "RELATED", date: "১৯৭১" },
+  "17-april": { cls: "RELATED", date: "২০১৫" },
+  "14-december": { cls: "RELATED", date: "২০২১" },
+  "16-december": { cls: "EVENT", date: "১৯৭১ সালের ১৬ ডিসেম্বর" },
+  "10-january": { cls: "EVENT", date: "১৯৭২ সালের ১০ জানুয়ারি" },
+  "12-january": { cls: "RELATED", date: "তারিখ অজ্ঞাত" },
+  "4-november": { cls: "DOCUMENT", date: "১৯৭২" },
+};
+for (const d of FEATURED_DAYS) Object.assign(d.photo, FEATURED_META[d.slug] ?? {});
 
 /** December 1971, day by day */
 export type DecEntry = { d: number; bn: string; en: string; day?: string; ref: Ref };

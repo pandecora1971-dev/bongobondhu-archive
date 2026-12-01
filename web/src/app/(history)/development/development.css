@@ -31,3 +31,5 @@
   .dtl-inline img{width:100%;height:100%;object-fit:cover;display:block}
   .dtl-group li{opacity:1}
 }
+.dtl-meta{display:block;margin-top:4px;font-size:14px}
+.dtl-meta em{font-style:normal;font-weight:700;font-size:12px;padding:1px 7px;border-radius:3px;background:#1c1b18;color:#f0c674;margin-right:6px}

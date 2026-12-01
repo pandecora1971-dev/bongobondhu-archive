@@ -1,14 +1,14 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 
-type Shot = { src: string; date?: string; cap?: string; credit?: string; source?: string };
+type Shot = { src: string; date?: string; cap?: string; credit?: string; source?: string; cls?: string; pdate?: string; license?: string };
 
 /**
  * Click-to-enlarge for archival photos. Any <figure class="zoom" data-full=…> opens it; inside a photo
  * wheel only the active card (class "on") does, so a half-hidden neighbour is never opened by mistake.
  * Shows the event date, the caption, the credit and a link to the original source.
  */
-export default function PhotoLightbox({ labels }: { labels: { close: string; source: string; enlarge: string } }) {
+export default function PhotoLightbox({ labels }: { labels: { close: string; source: string; enlarge: string; date?: string; license?: string } }) {
   const [shot, setShot] = useState<Shot | null>(null);
   const dlg = useRef<HTMLDialogElement>(null);
 
@@ -16,7 +16,7 @@ export default function PhotoLightbox({ labels }: { labels: { close: string; sou
     const open = (f: HTMLElement) => {
       const d = f.dataset;
       if (!d.full) return;
-      setShot({ src: d.full, date: d.date, cap: d.cap, credit: d.credit, source: d.source });
+      setShot({ src: d.full, date: d.date, cap: d.cap, credit: d.credit, source: d.source, cls: d.cls, pdate: d.pdate, license: d.license });
     };
     const onClick = (e: MouseEvent) => {
       const f = (e.target as Element).closest?.("figure.zoom") as HTMLElement | null;
@@ -57,7 +57,10 @@ export default function PhotoLightbox({ labels }: { labels: { close: string; sou
           <figcaption style={{ padding: "14px 18px 16px", fontSize: 16, lineHeight: 1.5, display: "flex", flexWrap: "wrap", gap: "4px 14px", alignItems: "baseline" }}>
             {shot.date && <b>{shot.date}</b>}
             {shot.cap && <span>{shot.cap}</span>}
+            {shot.cls && <span style={{ padding: "0 8px", borderRadius: 3, background: "#f0c674", color: "#1c1b18", fontWeight: 600, fontSize: 14 }}>{shot.cls}</span>}
+            {shot.pdate && <span style={{ opacity: 0.85 }}>{labels.date ? `${labels.date}: ` : ""}{shot.pdate}</span>}
             {shot.credit && <span style={{ opacity: 0.75 }}>{shot.credit}</span>}
+            {shot.license && <span style={{ opacity: 0.75 }}>{labels.license ? `${labels.license}: ` : ""}{shot.license}</span>}
             {shot.source && <a href={shot.source} target="_blank" rel="noopener noreferrer" style={{ color: "#f0c674" }}>{labels.source} ↗</a>}
             <button type="button" onClick={() => dlg.current?.close()}
               style={{ marginLeft: "auto", minHeight: 40, padding: "0 16px", border: "1px solid #f7f4ee", borderRadius: 4, background: "none", color: "inherit", cursor: "pointer", font: "inherit" }}>

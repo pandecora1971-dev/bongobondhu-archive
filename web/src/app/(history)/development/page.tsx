@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { getLang } from "@/lib/i18n";
-import { commonsImg, commonsPage, type Photo } from "@/lib/history-extra";
+import { CLS_LABEL, commonsImg, commonsPage, type Photo } from "@/lib/history-extra";
 import { PROGRAMMES, STATUS, TERMS, eventsOfTerm } from "@/lib/dev-timeline";
 import SiteHeader from "@/components/forms/SiteHeader";
 import DevTimeline, { type DevGroup } from "@/components/history/DevTimeline";
@@ -14,7 +14,10 @@ export const metadata: Metadata = {
   description: "১৯৯৬–২০০১ এবং ২০০৯–২০২৪ সময়কালে শেখ হাসিনার সরকারের উন্নয়নমূলক উদ্যোগ, অবকাঠামো প্রকল্প ও জনকল্যাণমূলক কর্মসূচি — তারিখ, অবস্থা, আলোকচিত্র ও তথ্যসূত্রসহ।",
 };
 
-const shot = (p: Photo) => ({ full: commonsImg(p.file, 1600), thumb: commonsImg(p.file, 960), alt: p.alt, credit: `${p.credit} · ${p.license}`, source: commonsPage(p.file) });
+const shot = (p: Photo, en: boolean) => ({
+  full: commonsImg(p.file, 1600), thumb: commonsImg(p.file, 960), alt: p.alt, credit: p.credit, license: p.license, source: commonsPage(p.file),
+  cls: p.cls ? CLS_LABEL[p.cls][en ? 1 : 0] : "", date: p.date ?? "",
+});
 
 export default async function Development() {
   const lang = await getLang();
@@ -31,7 +34,7 @@ export default async function Development() {
       date: p(e.dateBn, e.dateEn),
       text: p(e.bn, e.en),
       status: p(...STATUS[e.status]),
-      photo: e.photo ? shot(e.photo) : undefined,
+      photo: e.photo ? shot(e.photo, en) : undefined,
       ref: e.ref,
     })),
   }));
@@ -45,7 +48,7 @@ export default async function Development() {
       date: p(x.bn, x.en),
       text: `${p(x.sinceBn, x.sinceEn)}। ${p(x.textBn, x.textEn)}`,
       status: p(...STATUS[x.status]),
-      photo: x.photo ? shot(x.photo) : undefined,
+      photo: x.photo ? shot(x.photo, en) : undefined,
       ref: x.ref,
     })),
   });
@@ -73,9 +76,9 @@ export default async function Development() {
             <a key={g.id} href={`#${g.id}`} className={`${s.chip} ${s.pill}`} style={{ textDecoration: "none" }}>{g.title.split(" — ")[0]}</a>
           ))}
         </nav>
-        <DevTimeline groups={groups} pending={p("আলোকচিত্র সংগ্রহাধীন", "Photograph being sourced")} srcLabel={p("উৎস: ", "Source: ")} />
+        <DevTimeline groups={groups} pending={p("আলোকচিত্র সংগ্রহাধীন", "Photograph being sourced")} srcLabel={p("উৎস: ", "Source: ")} dateLabel={p("আলোকচিত্রের তারিখ", "Photo date")} />
       </section>
-      <PhotoLightbox labels={{ close: p("বন্ধ করুন", "Close"), source: p("মূল উৎস", "Original source"), enlarge: p("বড় করে দেখুন", "Enlarge") }} />
+      <PhotoLightbox labels={{ close: p("বন্ধ করুন", "Close"), source: p("মূল উৎস", "Original source"), enlarge: p("বড় করে দেখুন", "Enlarge"), date: p("আলোকচিত্রের তারিখ", "Photo date"), license: p("লাইসেন্স", "Licence") }} />
     </div>
   );
 }

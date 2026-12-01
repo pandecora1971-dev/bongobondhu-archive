@@ -362,6 +362,10 @@ model MediaAsset {
   credit      String?    @db.VarChar(500)
   license     String?    @db.VarChar(200)
   sourceUrl   String?    @db.VarChar(2000)
+  /// when the photograph was taken / the document dated, as written for readers (e.g. "৬ জুন ২০১৫")
+  photoDate   String?    @db.VarChar(100)
+  /// EVENT (ঘটনার আলোকচিত্র) · RELATED (প্রাসঙ্গিক আলোকচিত্র) · DOCUMENT (ঐতিহাসিক দলিল)
+  classification String? @db.VarChar(20)
   /// sha256 of the per-upload token handed to the browser; proves the submitter owns the upload
   uploadTokenHash String?
   hidden      Boolean    @default(false) // redacted by an admin
@@ -438,6 +442,8 @@ model HistoryChapter {
 
 model TimelineEvent {
   id        String         @id @default(cuid())
+  /// stable, human-readable key (e.g. "1971-03-07-speech"); photos are tied to events through it
+  key       String?        @unique @db.VarChar(80)
   chapterId String
   chapter   HistoryChapter @relation(fields: [chapterId], references: [id], onDelete: Cascade)
   order     Int

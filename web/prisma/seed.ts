@@ -16,6 +16,8 @@ import { applyCopy } from "./copy-bn";
 import { applyTimeline } from "./timeline-add";
 import { applyRevision2 } from "./copy-bn";
 import { applyA24 } from "./a24-data";
+import { applyKeys } from "./event-keys";
+import { applyEventPhotos } from "./event-photos";
 
 const db = new PrismaClient();
 const dir = path.join(__dirname, "seed-data");
@@ -200,6 +202,8 @@ async function seedContent() {
   await applyTimeline(db, true); // added milestones, long Bangla dates, date order (prisma/timeline-add.ts)
   await applyRevision2(db, true); // chapter 6 title, term labels
   await applyA24(db, true); // 5 August 2024 timeline with photos and sources
+  await applyKeys(db, true); // a stable key per timeline event
+  await applyEventPhotos(db, true); // one archival image per event, tied by key
 
   console.log("→ 60 projects");
   for (const [i, p] of P.entries()) {

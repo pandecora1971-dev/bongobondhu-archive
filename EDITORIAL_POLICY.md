@@ -46,3 +46,15 @@ ever wanted back.
   is worded as an interpretation ("…হিসেবে দেখা হয়"), followed by the documented events after it and the
   published statements behind it. The site as a whole is declared a curated Awami League archive (footer,
   `/editorial`). The dated timeline rows remain in `web/prisma/a24-data.ts` and the database but are not shown.
+
+**Archival images (2026-12-01)**
+
+- Every timeline image is tied to its event by the event's stable key (`TimelineEvent.key`,
+  `web/prisma/event-keys.ts`), never by date strings or text. The manifest is `web/prisma/event-photos.ts`.
+- Each image shows its classification — ঘটনার আলোকচিত্র (taken at the event), প্রাসঙ্গিক আলোকচিত্র (same
+  person, place or process at another moment) or ঐতিহাসিক দলিল (original document) — together with the
+  actual photo date, the source and the licence (`MediaAsset.classification`, `MediaAsset.photoDate`).
+- Exact event photographs come first. A modern photograph is never presented as an event photograph; where
+  no photograph exists, an original document is used, linked rather than copied when its reuse is not
+  clearly permitted. Otherwise the event shows "আলোকচিত্র সংগ্রহাধীন".
+- The eight 15 August memorial portraits stay empty until a photograph of that exact person can be verified.
