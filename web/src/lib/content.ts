@@ -41,7 +41,10 @@ export const BLOCKS = {
       }),
     ),
   },
-  a24: { title: "জুলাই – আগস্ট ২০২৪ (Timeline)", schema: z.array(z.tuple([z.string(), z.string(), z.string(), z.string()])) },
+  a24: {
+    title: "৫ আগস্ট ২০২৪ (Timeline: date bn, date en, text bn, text en, Commons photo file, photo caption, source label, source URL)",
+    schema: z.array(z.union([z.tuple([z.string(), z.string(), z.string(), z.string()]), z.tuple([z.string(), z.string(), z.string(), z.string(), z.string(), z.string(), z.string(), z.string()])])),
+  },
   mapLabels: {
     title: "মানচিত্রের নাম (Map labels)",
     schema: z.object({ divs: z.record(z.string(), pair), dist: z.record(z.string(), z.string()) }),
@@ -93,27 +96,19 @@ function group(assets: MediaAsset[], type: OwnerType) {
 }
 
 /**
- * A chapter's photo wheel, in event order. A photo is tied to an event by slot "ev:<eventId>"
- * (set in the admin chapter page). evImg[i] = the wheel position to show while event i is active:
- * its own first photo, else the last photo of an earlier event, else the first photo.
- * Photos tied to no event go to the end. evImg is null when no photo is tied to any event
- * (the wheel then turns evenly with the scroll, as before).
+ * A chapter's photo wheel: exactly one card per timeline event, in event order. A photo belongs to an
+ * event through slot "ev:<eventId>" (admin chapter page → "কোন ছবি কোন ঘটনার"); the event's first photo
+ * is its card. An event with no authentic photo gets null, shown as "আলোকচিত্র সংগ্রহাধীন" — a photo is
+ * never borrowed from another event. Photos tied to no event are not shown in the wheel.
  */
 export function chapterWheel<C extends { events: { id: string }[] }>(c: C, assets: MediaAsset[]) {
-  const evPos = (a: MediaAsset) => (a.slot?.startsWith("ev:") ? c.events.findIndex((e) => e.id === a.slot!.slice(3)) : -1);
-  const tagged = assets.map((a, k) => ({ a, k, e: evPos(a) }));
-  tagged.sort((x, y) => (x.e < 0 ? 1e6 : x.e) - (y.e < 0 ? 1e6 : y.e) || x.k - y.k);
-  const linked = tagged.some((t) => t.e >= 0);
-  let last = 0;
-  const evImg = c.events.map((_, i) => {
-    const own = tagged.findIndex((t) => t.e === i);
-    if (own >= 0) {
-      last = tagged.findLastIndex((t) => t.e === i);
-      return own;
-    }
-    return last;
-  });
-  return { ...c, images: tagged.map((t) => toImg(t.a)), evImg: linked ? evImg : null };
+  const byEvent = new Map<string, MediaAsset>();
+  for (const a of assets) {
+    const id = a.slot?.startsWith("ev:") ? a.slot.slice(3) : null;
+    if (id && !byEvent.has(id)) byEvent.set(id, a);
+  }
+  const wheel = c.events.map((e) => { const a = byEvent.get(e.id); return a ? toImg(a) : null; });
+  return { ...c, wheel };
 }
 
 // ───────────────────────────── homepage loader ─────────────────────────────
@@ -172,7 +167,8 @@ async function loadHome() {
   };
 }
 
-export const getHome = unstable_cache(loadHome, ["home-v1"], { tags: ["home"], revalidate: 3600 });
+// bump the key whenever the cached shape changes, so a new deploy never reads an old cache entry
+export const getHome = unstable_cache(loadHome, ["home-v2"], { tags: ["home"], revalidate: 3600 });
 export type Home = Awaited<ReturnType<typeof loadHome>>;
 
 export const invalidateHome = () => revalidateTag("home");

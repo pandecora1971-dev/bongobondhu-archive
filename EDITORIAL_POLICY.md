@@ -34,3 +34,15 @@ its leadership.
 The 2026-12-01 pass left out of the curated archive: the index category "শাসন ও জবাবদিহি" and the
 1974 famine/emergency timeline entry. Both remain in `web/prisma/seed-data/data.json` if they are
 ever wanted back.
+
+**Revision of 2026-12-01 (owner's brief)**
+
+- Development chapter: "শেখ হাসিনা ও বাংলাদেশ" / "উন্নয়ন, আধুনিকায়ন ও জাতীয় অর্জন"; full timeline at `/development`
+  (`web/src/lib/dev-timeline.ts`). Term labels are calendar-year political periods; the exact oath and
+  hand-over dates are shown inside each term.
+- Every timeline event shows its own photograph; when no authentic photograph exists it shows
+  "আলোকচিত্র সংগ্রহাধীন" — a photo is never borrowed from another event and nothing AI-generated is used.
+- "৫ আগস্ট ২০২৪": the heading states the Awami League's political view. The view is presented in its own
+  labelled box with the published statements behind it, and says plainly that it is the party's position,
+  that it is disputed and that the foreign-interference claim has not been independently established. The
+  timeline beside it holds only verifiable, sourced facts (`web/prisma/a24-data.ts`).

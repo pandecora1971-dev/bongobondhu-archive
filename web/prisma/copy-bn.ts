@@ -284,3 +284,39 @@ export async function applyCopy(db: PrismaClient, apply: boolean) {
   }
   return out;
 }
+
+/** chapter title + description replacements (owner's revision 2026-12-01): [old title, new title Bn, new title En, new desc Bn, new desc En] */
+export const CHAPTER_RENAME: [string, string, string, string, string][] = [
+  ["সংবিধান ও রাষ্ট্রগঠন", "স্বাধীন বাংলাদেশের পুনর্গঠন ও রাষ্ট্র নির্মাণ", "Rebuilding independent Bangladesh and building the state",
+   "যুদ্ধবিধ্বস্ত বাংলাদেশের পুনর্গঠন, সংবিধান প্রণয়ন, রাষ্ট্রীয় প্রতিষ্ঠান গঠন এবং আন্তর্জাতিক পরিমণ্ডলে স্বাধীন বাংলাদেশের অবস্থান প্রতিষ্ঠা।",
+   "Rebuilding war-torn Bangladesh, framing the constitution, founding the institutions of state and establishing independent Bangladesh’s place in the world."],
+];
+
+/** term labels (owner's revision): calendar-year labels; exact oath dates are in src/lib/dev-timeline.ts */
+export const TERM_LABELS: [string, string, string, string][] = [
+  ["১৯৯৬ – ২০০১", "১৯৯৬–২০০১", "1996 – 2001", "1996–2001"],
+  ["২০০৯ – ২০১৪", "২০০৯–২০১৩", "2009 – 2014", "2009–2013"],
+  ["২০১৪ – ২০১৯", "২০১৪–২০১৮", "2014 – 2019", "2014–2018"],
+  ["২০১৯ – ২০২৪", "২০১৯–২০২৩", "2019 – 2024", "2019–2023"],
+  ["পঞ্চম মেয়াদ: জানুয়ারি – ৫ আগস্ট ২০২৪", "পঞ্চম মেয়াদ", "Fifth term: January – 5 August 2024", "Fifth term"],
+];
+
+export async function applyRevision2(db: PrismaClient, apply: boolean) {
+  const out: string[] = [];
+  for (const [old, tBn, tEn, dBn, dEn] of CHAPTER_RENAME) {
+    const c = await db.historyChapter.findFirst({ where: { OR: [{ titleBn: old }, { titleBn: tBn }] } });
+    if (!c) out.push(`chap  ? not found ${old}`);
+    else if (c.titleBn === tBn && c.descBn === dBn) out.push("chap  = already");
+    else { out.push(`chap  ✎ ${old} → ${tBn}`); if (apply) await db.historyChapter.update({ where: { id: c.id }, data: { titleBn: tBn, titleEn: tEn, descBn: dBn, descEn: dEn } }); }
+  }
+  const b = await db.contentBlock.findUnique({ where: { key: "terms" } });
+  if (b) {
+    let data: unknown = b.data, n = 0;
+    for (const [oBn, nBn, oEn, nEn] of TERM_LABELS) {
+      for (const [o, nw] of [[oBn, nBn], [oEn, nEn]]) { const [d, c] = swap(data, o, nw); data = d; n += c; }
+    }
+    out.push(n ? `terms ✎ ${n} label(s)` : "terms = already");
+    if (apply && n) await db.contentBlock.update({ where: { key: "terms" }, data: { data: data as Json } });
+  }
+  return out;
+}

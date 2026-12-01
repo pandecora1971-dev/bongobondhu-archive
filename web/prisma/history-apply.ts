@@ -1,6 +1,6 @@
 import type { PrismaClient } from "@prisma/client";
 import { HISTORY_DATES, HISTORY_HIDE, HISTORY_PHOTOS, commonsPage, commonsUrl, isFile } from "./history-media";
-import { EVENT_TEXT } from "./copy-bn";
+import { EVENT_REMOVE, EVENT_TEXT } from "./copy-bn";
 import { bnLongDate } from "../src/lib/bn";
 
 /**
@@ -19,7 +19,7 @@ export async function applyHistory(db: PrismaClient, apply: boolean) {
   // 1. dates
   for (const d of HISTORY_DATES) {
     const e = ev(d.c, d.text);
-    if (!e) { out.push(`date  ? not found   ch${d.c} "${d.text}…"`); continue; }
+    if (!e) { if (!EVENT_REMOVE.some((t) => t.startsWith(d.text))) out.push(`date  ? not found   ch${d.c} "${d.text}…"`); continue; }
     if (e.dateBn === d.bn || e.dateBn === bnLongDate(d.bn)) { out.push(`date  = already     ${d.bn}`); continue; }
     if (e.dateBn !== d.from && e.dateBn !== bnLongDate(d.from)) { out.push(`date  - kept (admin edited) "${e.dateBn}"  for "${d.text}…"`); continue; }
     out.push(`date  ✎ ${d.from} → ${d.bn}`);

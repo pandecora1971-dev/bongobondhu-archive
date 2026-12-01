@@ -14,6 +14,8 @@ import { applyHistory } from "./history-apply";
 import { applyDevDates } from "./dev-dates";
 import { applyCopy } from "./copy-bn";
 import { applyTimeline } from "./timeline-add";
+import { applyRevision2 } from "./copy-bn";
+import { applyA24 } from "./a24-data";
 
 const db = new PrismaClient();
 const dir = path.join(__dirname, "seed-data");
@@ -196,6 +198,8 @@ async function seedContent() {
   await applyDevDates(db, true); // exact dates in the index, key years and road (prisma/dev-dates.ts)
   await applyCopy(db, true); // editorial pass over the database copy (prisma/copy-bn.ts)
   await applyTimeline(db, true); // added milestones, long Bangla dates, date order (prisma/timeline-add.ts)
+  await applyRevision2(db, true); // chapter 6 title, term labels
+  await applyA24(db, true); // 5 August 2024 timeline with photos and sources
 
   console.log("→ 60 projects");
   for (const [i, p] of P.entries()) {

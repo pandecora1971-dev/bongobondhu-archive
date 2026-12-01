@@ -4,12 +4,13 @@ import { commonsImg, commonsPage, type Photo, type Ref } from "@/lib/history-ext
 export const pick = (en: boolean) => (bn: string, eng: string) => (en ? eng : bn);
 
 /** links between the history pages, shown under each page title */
-export function HistoryNav({ en, here }: { en: boolean; here: "days" | "december" | "today" }) {
+export function HistoryNav({ en, here }: { en: boolean; here: "days" | "december" | "today" | "development" }) {
   const p = pick(en);
   const items = [
     ["today", "/today", p("ইতিহাসে আজকের দিন", "On this day")],
     ["days", "/days", p("স্মরণীয় দিন", "Landmark days")],
     ["december", "/december-1971", p("বিজয়ের মাস — ডিসেম্বর ১৯৭১", "Month of Victory — December 1971")],
+    ["development", "/development", p("উন্নয়নের সময়রেখা", "Development timeline")],
   ] as const;
   return (
     <div className={s.filters} style={{ position: "static" }}>

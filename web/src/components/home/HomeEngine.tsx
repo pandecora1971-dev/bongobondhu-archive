@@ -303,7 +303,8 @@ export default function HomeEngine({ lang }: { lang: "bn" | "en" }) {
         }
         c.wheel.style.transform = `rotate(${-f * STEP()}deg)`;
         const ai = Math.round(f);
-        c.figs.forEach((g, k) => g.classList.toggle("on", k === ai));
+        // only the active card and its neighbours are shown; with many events the wheel wraps past 360°
+        c.figs.forEach((g, k) => { g.classList.toggle("on", k === ai); g.classList.toggle("near", Math.abs(k - f) < 3.2); });
         c.bar.style.transform = `scaleX(${p})`;
         if (!reduce) c.ghost.style.transform = `translate3d(0,${(0.5 - p) * 160}px,0)`;
       });

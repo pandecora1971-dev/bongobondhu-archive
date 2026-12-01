@@ -15,9 +15,12 @@ import P60Grid from "@/components/home/P60Grid";
 import IndexTabs from "@/components/home/IndexTabs";
 import Atlas from "@/components/home/Atlas";
 import HomeEngine from "@/components/home/HomeEngine";
+import PhotoLightbox from "@/components/ui/PhotoLightbox";
 import { memorialHoles } from "@/components/home/holes";
 import { FOCUS } from "../../../prisma/portraits";
-import { LIBERATION, decDateBn, decDateEn } from "@/lib/history-extra";
+import { LIBERATION, commonsImg, commonsPage, decDateBn, decDateEn } from "@/lib/history-extra";
+import { STATUS, TERMS, eventsOfTerm } from "@/lib/dev-timeline";
+import { A24_STATEMENTS } from "@/lib/a24-view";
 import "@/styles/home.css";
 
 export const dynamic = "force-dynamic";
@@ -217,7 +220,7 @@ export default async function HomePage() {
                     <div className="ev-win">
                       <ol className="ev-list">
                         {c.events.map((v, k) => (
-                          <li key={v.id} data-img={c.evImg?.[k]}>
+                          <li key={v.id} data-img={k}>
                             <b>{p(v.dateBn, v.dateEn)}</b>
                             <span>{p(v.textBn, v.textEn)}</span>
                           </li>
@@ -227,12 +230,30 @@ export default async function HomePage() {
                   </div>
                   <div className="wheel-box">
                     <div className="wheel">
-                      {c.images.map((o, k) => (
-                        <figure key={o.id} style={css({ "--k": k })}>
-                          <Pic img={o} sizes="(max-width:860px) 170px, 330px" />
-                          <figcaption>{o.credit}</figcaption>
-                        </figure>
-                      ))}
+                      {c.wheel.map((o, k) => {
+                        // one card per event: its own photo, or "আলোকচিত্র সংগ্রহাধীন"
+                        const ev = c.events[k];
+                        const date = p(ev.dateBn, ev.dateEn);
+                        const cap = o ? p(o.caption || o.alt, o.alt || o.caption) : "";
+                        return (
+                          <figure
+                            key={ev.id}
+                            style={css({ "--k": k })}
+                            className={o ? "zoom" : undefined}
+                            data-full={o?.src}
+                            data-date={date}
+                            data-cap={cap || undefined}
+                            data-credit={o?.credit || undefined}
+                            data-source={o?.sourceUrl || undefined}
+                          >
+                            {o ? <Pic img={o} sizes="(max-width:860px) 170px, 330px" /> : <Placeholder label={t("photoPending")} />}
+                            <figcaption>
+                              <b>{date}</b>
+                              {cap && ` · ${cap}`}
+                            </figcaption>
+                          </figure>
+                        );
+                      })}
                     </div>
                   </div>
                 </div>
@@ -307,7 +328,11 @@ export default async function HomePage() {
             <div className="sh rv" style={css({ "--c": "var(--teal)" })}>
               <div className="no">{t("devNo")}</div>
               <h2>{t("devH")}</h2>
+              <h3 style={{ marginTop: 6, fontSize: "clamp(20px,2.2vw,30px)", fontWeight: 700, color: "color-mix(in oklch,var(--c) 70%,#000)" }}>{t("devSub")}</h3>
               <p>{t("devP")}</p>
+              <p style={{ marginTop: 8 }}>
+                {t("devStatus")} <a href="/development" style={{ fontWeight: 600 }}>{t("lDev")}</a>
+              </p>
             </div>
           </div>
 
@@ -430,13 +455,42 @@ export default async function HomePage() {
               <div className="pm-top">
                 <div className="pm-ph rv l">{H.pmPortrait ? <Pic img={H.pmPortrait} sizes="(max-width:860px) 100vw, 40vw" /> : <Placeholder label={t("pmPortrait")} />}</div>
                 <div className="terms" id="terms">
-                  {H.terms.map((x, i) => (
-                    <div key={i} className="term rv r" style={css({ "--c": color(x[5]), "--w": `${(x[4] / 18) * 100}%`, "--d": `${i * 0.08}s` })}>
-                      <b>{p(x[0], x[1])}</b>
-                      <span>{p(x[2], x[3])}</span>
-                      <i />
-                    </div>
-                  ))}
+                  {TERMS.map((tm, i) => {
+                    // colour and bar width from the "terms" content block; labels, dates and milestones from src/lib/dev-timeline.ts
+                    const x = H.terms[i];
+                    const evs = eventsOfTerm(tm);
+                    const shots = evs.filter((e) => e.photo).slice(0, 4);
+                    return (
+                      <details key={tm.n} className="term rv r" style={css({ "--c": color(x?.[5] ?? "amber"), "--w": `${((x?.[4] ?? 18) / 18) * 100}%`, "--d": `${i * 0.08}s` })}>
+                        <summary>
+                          <b>{p(tm.labelBn, tm.labelEn)}</b>
+                          <span>{p(tm.nameBn, tm.nameEn)}</span>
+                          <i />
+                        </summary>
+                        <div className="term-x">
+                          <p>{p(tm.startBn, tm.startEn)} · {p(tm.endBn, tm.endEn)}</p>
+                          {shots.length > 0 && (
+                            <div className="ph">
+                              {shots.map((e) => (
+                                <figure key={e.dateEn + e.photo!.file} className="zoom" data-full={commonsImg(e.photo!.file, 1600)} data-date={p(e.dateBn, e.dateEn)}
+                                  data-cap={e.photo!.alt} data-credit={`${e.photo!.credit} · ${e.photo!.license}`} data-source={commonsPage(e.photo!.file)}>
+                                  <img src={commonsImg(e.photo!.file, 320)} alt={e.photo!.alt} loading="lazy" decoding="async" referrerPolicy="no-referrer" />
+                                </figure>
+                              ))}
+                            </div>
+                          )}
+                          <ul>
+                            {evs.map((e) => (
+                              <li key={e.dateEn + e.en.slice(0, 20)}>
+                                <b>{p(e.dateBn, e.dateEn)}</b> {p(e.bn, e.en)} <em>{p(...STATUS[e.status])}</em>
+                              </li>
+                            ))}
+                          </ul>
+                          <a href={`/development#term-${tm.n}`}>{t("lDev")}</a>
+                        </div>
+                      </details>
+                    );
+                  })}
                 </div>
               </div>
               <h3 className="pm-h rv">{t("bySector")}</h3>
@@ -518,16 +572,46 @@ export default async function HomePage() {
                   <span>{t("a24Brk")}</span>
                   <span aria-hidden="true">{t("a24Brk")}</span>
                 </div>
-                <p className="rv">{t("a24P")}</p>
+                {/* the party's interpretation — labelled, and kept apart from the verifiable timeline */}
+                <aside className="a24-view rv" aria-label={t("a24ViewK")}>
+                  <small>{t("a24ViewK")}</small>
+                  <p>{t("a24ViewP")}</p>
+                  <p className="note">{t("a24ViewNote")}</p>
+                  <b>{t("a24Stmts")}</b>
+                  <ul>
+                    {A24_STATEMENTS.map((r) => (
+                      <li key={r.url}><a href={r.url} target="_blank" rel="noopener noreferrer">{r.label}</a></li>
+                    ))}
+                  </ul>
+                </aside>
               </div>
-              <ol id="a24l">
-                {H.a24.map((x, i) => (
-                  <li key={i} className="rv r" style={css({ "--d": `${i * 0.04}s` })}>
-                    <b>{p(x[0], x[1])}</b>
-                    <span>{p(x[2], x[3])}</span>
-                  </li>
-                ))}
-              </ol>
+              <div>
+                <h3 className="a24-k rv">{t("a24FactsK")}</h3>
+                <p className="rv a24-p">{t("a24P")}</p>
+                <ol id="a24l">
+                  {H.a24.map((x, i) => {
+                    const [file, cap, refLabel, refUrl] = x.length > 4 ? (x as unknown as string[]).slice(4) : [];
+                    const date = p(x[0], x[1]);
+                    return (
+                      <li key={i} className="rv r" style={css({ "--d": `${i * 0.04}s` })}>
+                        <b>{date}</b>
+                        <span>{p(x[2], x[3])}</span>
+                        {file ? (
+                          <figure className="zoom a24-ph" data-full={commonsImg(file, 1600)} data-date={date} data-cap={cap} data-source={commonsPage(file)}>
+                            <img src={commonsImg(file, 640)} alt={cap} loading="lazy" decoding="async" referrerPolicy="no-referrer" />
+                            <figcaption>{cap}</figcaption>
+                          </figure>
+                        ) : (
+                          <div className="a24-ph"><Placeholder label={t("photoPending")} /></div>
+                        )}
+                        {refUrl && (
+                          <a className="a24-src" href={refUrl} target="_blank" rel="noopener noreferrer">{t("a24Src")}{refLabel}</a>
+                        )}
+                      </li>
+                    );
+                  })}
+                </ol>
+              </div>
             </div>
           </div>
         </section>
@@ -673,6 +757,7 @@ export default async function HomePage() {
                 <li><a href="/days">{t("lDays")}</a></li>
                 <li><a href="/december-1971">{t("lDec")}</a></li>
                 <li><a href="#dev">{t("fDev")}</a></li>
+                <li><a href="/development">{t("lDevShort")}</a></li>
                 <li><a href="#pm">{t("fPM")}</a></li>
                 <li><a href="#atlas">{t("fAtlas")}</a></li>
               </ul>
@@ -712,6 +797,7 @@ export default async function HomePage() {
       </footer>
 
       <GiveModal lang={lang} />
+      <PhotoLightbox labels={{ close: t("close"), source: t("photoSource"), enlarge: t("enlarge") }} />
       <HomeEngine lang={lang} />
     </>
   );
