@@ -742,3 +742,7 @@ details.term{display:block}
 .brk{font-size:clamp(40px,5.6vw,92px)}
 .a24-view li{padding:0}
 .a24-view li::before{content:none}
+/* 5 August 2024 as a single column (timeline removed by the owner) */
+.a24.solo{grid-template-columns:1fr}
+.a24.solo .a24-l{position:static}
+.a24.solo .a24-view{max-width:760px}

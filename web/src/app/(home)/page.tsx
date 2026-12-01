@@ -566,15 +566,13 @@ export default async function HomePage() {
               <div className="no">{t("a24No")}</div>
               <h2>{t("a24H")}</h2>
             </div>
-            <div className="a24">
+            <div className="a24 solo">
               <div className="a24-l">
                 <div className="brk" id="brk">
                   <span>{t("a24Brk")}</span>
                   <span aria-hidden="true">{t("a24Brk")}</span>
                 </div>
-                {/* the party's interpretation — labelled, and kept apart from the verifiable timeline */}
-                <aside className="a24-view rv" aria-label={t("a24ViewK")}>
-                  <small>{t("a24ViewK")}</small>
+                <aside className="a24-view rv" aria-label={t("a24Brk")}>
                   <p>{t("a24ViewP")}</p>
                   <p className="note">{t("a24ViewNote")}</p>
                   <b>{t("a24Stmts")}</b>
@@ -584,33 +582,6 @@ export default async function HomePage() {
                     ))}
                   </ul>
                 </aside>
-              </div>
-              <div>
-                <h3 className="a24-k rv">{t("a24FactsK")}</h3>
-                <p className="rv a24-p">{t("a24P")}</p>
-                <ol id="a24l">
-                  {H.a24.map((x, i) => {
-                    const [file, cap, refLabel, refUrl] = x.length > 4 ? (x as unknown as string[]).slice(4) : [];
-                    const date = p(x[0], x[1]);
-                    return (
-                      <li key={i} className="rv r" style={css({ "--d": `${i * 0.04}s` })}>
-                        <b>{date}</b>
-                        <span>{p(x[2], x[3])}</span>
-                        {file ? (
-                          <figure className="zoom a24-ph" data-full={commonsImg(file, 1600)} data-date={date} data-cap={cap} data-source={commonsPage(file)}>
-                            <img src={commonsImg(file, 640)} alt={cap} loading="lazy" decoding="async" referrerPolicy="no-referrer" />
-                            <figcaption>{cap}</figcaption>
-                          </figure>
-                        ) : (
-                          <div className="a24-ph"><Placeholder label={t("photoPending")} /></div>
-                        )}
-                        {refUrl && (
-                          <a className="a24-src" href={refUrl} target="_blank" rel="noopener noreferrer">{t("a24Src")}{refLabel}</a>
-                        )}
-                      </li>
-                    );
-                  })}
-                </ol>
               </div>
             </div>
           </div>

@@ -42,7 +42,7 @@ ever wanted back.
   hand-over dates are shown inside each term.
 - Every timeline event shows its own photograph; when no authentic photograph exists it shows
   "আলোকচিত্র সংগ্রহাধীন" — a photo is never borrowed from another event and nothing AI-generated is used.
-- "৫ আগস্ট ২০২৪": the heading states the Awami League's political view. The view is presented in its own
-  labelled box with the published statements behind it, and says plainly that it is the party's position,
-  that it is disputed and that the foreign-interference claim has not been independently established. The
-  timeline beside it holds only verifiable, sourced facts (`web/prisma/a24-data.ts`).
+- "৫ আগস্ট ২০২৪" (owner's revision): heading "বিদেশি শক্তির হস্তক্ষেপে অবৈধভাবে ক্ষমতা দখল" with the party's
+  account and the published statements behind it. A short note under it keeps the claim identified as the
+  party's position and records that it is disputed and not independently established. The dated timeline and
+  its photographs were removed from the page; the rows remain in `web/prisma/a24-data.ts` and the database.

@@ -134,16 +134,16 @@ export const home = {
   stOngoing: ["চলমান", "Ongoing"],
 
   a24No: ["৫ আগস্ট ২০২৪ ও পরবর্তী ঘটনাপ্রবাহ", "5 August 2024 and after"],
-  a24H: ["আওয়ামী লীগের রাজনৈতিক দৃষ্টিভঙ্গি: বিদেশি শক্তির হস্তক্ষেপে অবৈধভাবে ক্ষমতা দখল", "The Awami League’s political view: an unlawful seizure of power through foreign interference"],
+  a24H: ["বিদেশি শক্তির হস্তক্ষেপে অবৈধভাবে ক্ষমতা দখল", "An unlawful seizure of power through foreign interference"],
   a24Brk: ["৫ আগস্ট ২০২৪", "5 August 2024"],
   a24ViewK: ["সম্পাদকীয় দৃষ্টিভঙ্গি · আওয়ামী লীগের অবস্থান", "Editorial view · the Awami League’s position"],
   a24ViewP: [
-    "আওয়ামী লীগের মতে, ২০২৪ সালের ৫ আগস্ট দেশি-বিদেশি ষড়যন্ত্রের মধ্য দিয়ে জনগণের ভোটে নির্বাচিত একটি সাংবিধানিক সরকারকে অবৈধভাবে ক্ষমতাচ্যুত করা হয়। দলের নেতারা বিভিন্ন বিবৃতিতে এ ঘটনায় বিদেশি শক্তির হস্তক্ষেপের অভিযোগ তুলেছেন এবং পরবর্তী সময়ে দলের কার্যক্রমে নিষেধাজ্ঞা ও বঙ্গবন্ধুর স্মৃতিচিহ্ন ধ্বংসকে এরই ধারাবাহিকতা হিসেবে দেখেন।",
-    "In the Awami League’s view, on 5 August 2024 a constitutional government elected by the people was unlawfully removed through a domestic and foreign conspiracy. Party leaders have alleged foreign interference in public statements, and see the later ban on the party and the destruction of Bangabandhu’s memorials as part of the same course.",
+    "২০২৪ সালের ৫ আগস্ট দেশি-বিদেশি ষড়যন্ত্রের মধ্য দিয়ে জনগণের ভোটে নির্বাচিত একটি সাংবিধানিক সরকারকে অবৈধভাবে ক্ষমতাচ্যুত করা হয়। দলের নেতারা বিভিন্ন বিবৃতিতে এ ঘটনায় বিদেশি শক্তির হস্তক্ষেপের অভিযোগ তুলেছেন এবং পরবর্তী সময়ে দলের কার্যক্রমে নিষেধাজ্ঞা ও বঙ্গবন্ধুর স্মৃতিচিহ্ন ধ্বংসকে এরই ধারাবাহিকতা হিসেবে দেখেন।",
+    "On 5 August 2024 a constitutional government elected by the people was unlawfully removed through a domestic and foreign conspiracy. Party leaders have alleged foreign interference in public statements, and see the later ban on the party and the destruction of Bangabandhu’s memorials as part of the same course.",
   ],
   a24ViewNote: [
-    "এটি দলের রাজনৈতিক অবস্থান এবং এই আর্কাইভের সম্পাদকীয় দৃষ্টিভঙ্গি। আন্দোলনের নেতৃত্ব ও অন্তর্বর্তী সরকার এই দাবি প্রত্যাখ্যান করেছে; বিদেশি হস্তক্ষেপের অভিযোগ স্বাধীনভাবে প্রমাণিত হয়নি। পাশের ঘটনাপ্রবাহে কেবল যাচাইযোগ্য তথ্য রাখা হয়েছে।",
-    "This is the party’s political position and this archive’s editorial view. The movement’s leaders and the interim government reject it, and the allegation of foreign interference has not been independently established. The timeline alongside holds only verifiable facts.",
+    "এটি দলের রাজনৈতিক অবস্থান এবং এই আর্কাইভের সম্পাদকীয় দৃষ্টিভঙ্গি। আন্দোলনের নেতৃত্ব ও অন্তর্বর্তী সরকার এই দাবি প্রত্যাখ্যান করেছে; বিদেশি হস্তক্ষেপের অভিযোগ স্বাধীনভাবে প্রমাণিত হয়নি।",
+    "This is the party’s political position and this archive’s editorial view. The movement’s leaders and the interim government reject it, and the allegation of foreign interference has not been independently established.",
   ],
   a24Stmts: ["প্রকাশিত বিবৃতি ও সাক্ষাৎকার", "Published statements and interviews"],
   a24FactsK: ["যাচাইযোগ্য ঘটনাপ্রবাহ", "Verifiable timeline"],
